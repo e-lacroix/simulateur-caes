@@ -1,6 +1,6 @@
 # Phase 4 : le lit de gravier, ou comment garder la chaleur dans des cailloux
 
-*Explication pour un élève de 16 ans. Phase 4 du simulateur, novembre 2026. Les formules citées (F25 à F29) sont détaillées dans `formules.md`.*
+*Explication en langage simple (niveau secondaire 5). Phase 4 du simulateur, novembre 2026. Les formules citées (F25 à F29) sont détaillées dans `formules.md`.*
 
 ## L'idée
 

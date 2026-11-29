@@ -55,3 +55,65 @@
   rapport: rapports/phase9/humidite.md
   motif: '\| `B_secheur_adsorption.yaml` \|(?:[^|]*\|){2} ([0-9.]+) % \|'
   format: "{:.1f} %"
+
+# --- constats de la synthèse (rapports/synthese/constats.md, phase 14) ---
+- description: synthèse, écart sur l'énergie de charge mesurée
+  page: rapports/synthese/constats.md
+  rapport: rapports/validation/tableau_de_bord.csv
+  motif: 'énergie électrique 1 → 190 bar,396,[0-9.]+,kWh,(-?[0-9.]+),reproduit'
+  format: "{:.1f} %"
+- description: synthèse, cas de base de Dormoy non expliqué
+  page: rapports/synthese/constats.md
+  rapport: rapports/validation/tableau_de_bord.csv
+  motif: 'énergie produite \(cas de base\),16.93,[0-9.]+,kWh,(-?[0-9.]+),non expliqué'
+  format: "{:.1f} %"
+- description: synthèse, rendement de D
+  page: rapports/synthese/constats.md
+  rapport: rapports/scenarios/dormoy_gravier.md
+  motif: '\| \*\*D\*\* \|(?:[^|]*\|){6} ([0-9.]+) % \|'
+  format: "{:.1f} %"
+- description: synthèse, rendement de B avec la chaleur externe
+  page: rapports/synthese/constats.md
+  rapport: rapports/scenarios/dormoy_gravier.md
+  motif: '\| \*\*B\*\* \|(?:[^|]*\|){7} ([0-9.]+) % \|'
+  format: "{:.1f} %"
+- description: synthèse, rendement de D par −20 °C
+  page: rapports/synthese/constats.md
+  rapport: rapports/scenarios/dormoy_gravier.md
+  motif: '\| \*\*D hiver\*\* \|(?:[^|]*\|){6} ([0-9.]+) % \|'
+  format: "{:.1f} %"
+- description: synthèse, chaleur restante après 14 jours sous 20 cm
+  page: rapports/synthese/constats.md
+  rapport: rapports/scenarios/transport.md
+  motif: '\| 20 cm \| 14 j \|(?:[^|]*\|){3} ([0-9]+) % \|'
+  format: "{:.0f} %"
+- description: synthèse, électricité livrée après 56 jours
+  page: rapports/synthese/constats.md
+  rapport: rapports/scenarios/transport.md
+  motif: '\| 20 cm \| 56 j \|(?:[^|]*\|){4} ([0-9.]+) \|'
+  format: "{:.1f} kWh"
+- description: synthèse, rendement de D à −20 °C air aspiré dehors
+  page: rapports/synthese/constats.md
+  rapport: rapports/synthese/figures/effet_temperature.csv
+  motif: '\n-20,[0-9.]+,[0-9.]+,([0-9.]+),'
+  format: "{:.1f} %"
+- description: synthèse, indice de Sobol du rendement mécanique
+  page: rapports/synthese/constats.md
+  rapport: rapports/phase10/analyse.md
+  motif: '## 4\..*?\| 1 \| Rendement mécanique du compresseur \(facteur\) \| [0-9.-]+ \| ([0-9.]+) \|'
+  format: "{:.2f}"
+- description: synthèse, nombre de modules du centre d'urgence
+  page: rapports/synthese/constats.md
+  rapport: rapports/scenarios/centre_urgence.md
+  motif: '\| base \| jour / nuit \| \*\*([0-9]+)\*\*'
+  format: "{:.0f} modules"
+- description: synthèse, masse de la flotte
+  page: rapports/synthese/constats.md
+  rapport: rapports/scenarios/centre_urgence.md
+  motif: '\| base \| jour / nuit \| \*\*[0-9]+\*\*(?:[^|]*\|){6} ([0-9]+) \|'
+  format: "{:.0f} t"
+- description: synthèse, rendement de la centrale de Shi
+  page: rapports/synthese/constats.md
+  rapport: rapports/scenarios/grande_echelle.md
+  motif: '\| Rendement aller-retour \(%\) \| ([0-9.]+) \|'
+  format: "{:.1f} %"

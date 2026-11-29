@@ -4,7 +4,7 @@
 
 ## 1. Lire et résumer : la fiche d'étude (`../Études/études/others/<etude>/`)
 
-Trois fichiers, pour l'élève et pour le chercheur : `resume-*.md` (ce que dit l'étude, en langage simple), `maths-*.md` (les équations, avec les symboles), `pistes-simulation.md` (ce que l'étude apporte, ses limites, ses données réutilisables, ce qu'on peut confirmer, explorer, informer, améliorer). Les calculs faits par nous sont marqués « calcul personnel ». Ces fiches ne se modifient pas sans l'accord de l'utilisateur.
+Trois fichiers, une version en langage simple et une version technique : `resume-*.md` (ce que dit l'étude, en langage simple), `maths-*.md` (les équations, avec les symboles), `pistes-simulation.md` (ce que l'étude apporte, ses limites, ses données réutilisables, ce qu'on peut confirmer, explorer, informer, améliorer). Les calculs faits par nous sont marqués « calcul personnel ». Ces fiches ne se modifient pas sans l'accord de l'utilisateur.
 
 Règle absolue : **aucune source sans DOI vérifié ou PDF lu**. Si l'article est payant, le noter dans `JOURNAL.md` et proposer BAnQ ou un courriel aux auteurs ; un PDF en accès libre que le site refuse aux robots est déposé à la main dans `data/sources/<source>/` ; jamais de téléchargement illégal. Une prépublication non révisée se signale à chaque usage (Shi).
 
@@ -12,7 +12,7 @@ Règle absolue : **aucune source sans DOI vérifié ou PDF lu**. Si l'article es
 
 - **Référence** : une ligne dans la liste `references` (identifiant court `auteur+année`, auteurs, année, titre, revue, DOI ou URL, type, accès, fichier local, notes). Le DOI est vérifié (il résout vers le bon titre) et la date de vérification est notée.
 - **Paramètres** : un appel `p(...)` par nombre réutilisé, avec l'unité de la source (le code convertit en SI), la localisation exacte (tableau, figure, section), les conditions et le **niveau de preuve** : `mesure`, `fabricant`, `calibration`, `simulation_publiee`, `calcul_personnel`, `hypothese`. Une plage (`vmin`, `vmax`) quand l'article en donne une ; elle sert à la propagation des incertitudes (phase 10).
-- Régénérer : `python -I data/registre/generer_registre_phase0.py` (affiche le nombre de références et de paramètres, refuse les doublons).
+- Régénérer : `python -I data/registre/generer_registre_phase0.py` (affiche le nombre de références et de paramètres par catégorie, refuse les doublons). Chaque paramètre reçoit une **catégorie** (`equipement` pour une caractéristique de machine lue par un modèle, `resultat_publie` pour un chiffre à retrouver, `cas_d_etude` pour un réglage d'essai, `comparaison`, `propriete_physique`, `hypothese`), une **installation**, un **composant** et un **équipement** par les règles de `data/registre/classification.py` ; relire le résultat dans `docs/registre.md` (`python docs/generer_registre_md.py`) et, si une règle se trompe, forcer les colonnes par `p(..., categorie=..., installation=..., composant=..., equipement=...)` ou ajouter l'équipement à `EQUIPEMENTS`.
 
 Exemple (Ablaoui 2023, laine minérale, phase 7) :
 

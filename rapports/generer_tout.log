@@ -488,3 +488,105 @@ $ C:\Users\Wilson\Documents\exposcience\Expo-sciences-2026-2027\simulateur\.venv
   ok  indice total de Sobol du rendement mécanique (phase 10) → 0,39
   ok  rendement de B avec séparateurs seuls (phase 9) → 20,7 %
   ok  rendement de B avec le sécheur de Dormoy (phase 9) → 16,8 %
+
+===== generer_tout 2026-11-28 13:56 : registre_md, suivi_modeles, verifier =====
+
+$ C:\Users\Wilson\Documents\exposcience\Expo-sciences-2026-2027\simulateur\.venv\Scripts\python.exe docs/generer_registre_md.py
+écrit : C:\Users\Wilson\Documents\exposcience\Expo-sciences-2026-2027\simulateur\docs\registre.md (774 lignes)
+
+$ C:\Users\Wilson\Documents\exposcience\Expo-sciences-2026-2027\simulateur\.venv\Scripts\python.exe docs/generer_suivi_modeles.py
+écrit : C:\Users\Wilson\Documents\exposcience\Expo-sciences-2026-2027\simulateur\docs\suivi-modeles.md (1197 lignes)
+  ok  rendement de D (phase 11, Dormoy avec gravier) → 17,1 %
+  ok  rendement de D par −20 °C (phase 11) → 19,5 %
+  ok  chaleur restante après 14 jours sous 20 cm (phase 11, transport) → 50 %
+  ok  électricité livrée après 7 jours sous 20 cm (phase 11) → 39,0 kWh
+  ok  nombre de modules du centre d'urgence (phase 11) → 192 modules
+  ok  masse de la flotte (phase 11) → 710 tonnes
+  ok  rendement nominal de D isolée (phase 10) → 17,2 %
+  ok  indice total de Sobol du rendement mécanique (phase 10) → 0,39
+  ok  rendement de B avec séparateurs seuls (phase 9) → 20,7 %
+  ok  rendement de B avec le sécheur de Dormoy (phase 9) → 16,8 %
+
+===== generer_tout 2026-11-28 14:08 : verifier =====
+  ok  rendement de D (phase 11, Dormoy avec gravier) → 17,1 %
+  ok  rendement de D par −20 °C (phase 11) → 19,5 %
+  ok  chaleur restante après 14 jours sous 20 cm (phase 11, transport) → 50 %
+  ok  électricité livrée après 7 jours sous 20 cm (phase 11) → 39,0 kWh
+  ok  nombre de modules du centre d'urgence (phase 11) → 192 modules
+  ok  masse de la flotte (phase 11) → 710 tonnes
+  ok  rendement nominal de D isolée (phase 10) → 17,2 %
+  ok  indice total de Sobol du rendement mécanique (phase 10) → 0,39
+  ok  rendement de B avec séparateurs seuls (phase 9) → 20,7 %
+  ok  rendement de B avec le sécheur de Dormoy (phase 9) → 16,8 %
+
+===== generer_tout 2026-11-28 16:25 : verifier =====
+  ok  rendement de D (phase 11, Dormoy avec gravier) → 17,1 %
+  ok  rendement de D par −20 °C (phase 11) → 19,5 %
+  ok  chaleur restante après 14 jours sous 20 cm (phase 11, transport) → 50 %
+  ok  électricité livrée après 7 jours sous 20 cm (phase 11) → 39,0 kWh
+  ok  nombre de modules du centre d'urgence (phase 11) → 192 modules
+  ok  masse de la flotte (phase 11) → 710 tonnes
+  ok  rendement nominal de D isolée (phase 10) → 17,2 %
+  ok  indice total de Sobol du rendement mécanique (phase 10) → 0,39
+  ok  rendement de B avec séparateurs seuls (phase 9) → 20,7 %
+  ok  rendement de B avec le sécheur de Dormoy (phase 9) → 16,8 %
+  ok  synthèse, écart sur l'énergie de charge mesurée → -2,5 %
+  ok  synthèse, cas de base de Dormoy non expliqué → -15,3 %
+  ok  synthèse, rendement de D → 17,1 %
+  ok  synthèse, rendement de B avec la chaleur externe → 13,9 %
+  ok  synthèse, rendement de D par −20 °C → 19,5 %
+  ok  synthèse, chaleur restante après 14 jours sous 20 cm → 50 %
+  ok  synthèse, électricité livrée après 56 jours → 29,7 kWh
+  NON synthèse, rendement de D à −20 °C air aspiré dehors → motif introuvable dans le rapport
+  ok  synthèse, indice de Sobol du rendement mécanique → 0,39
+  ok  synthèse, nombre de modules du centre d'urgence → 192 modules
+  ok  synthèse, masse de la flotte → 710 t
+  ok  synthèse, rendement de la centrale de Shi → 65,0 %
+
+===== generer_tout 2026-11-28 16:27 : verifier =====
+  ok  rendement de D (phase 11, Dormoy avec gravier) → 17,1 %
+  ok  rendement de D par −20 °C (phase 11) → 19,5 %
+  ok  chaleur restante après 14 jours sous 20 cm (phase 11, transport) → 50 %
+  ok  électricité livrée après 7 jours sous 20 cm (phase 11) → 39,0 kWh
+  ok  nombre de modules du centre d'urgence (phase 11) → 192 modules
+  ok  masse de la flotte (phase 11) → 710 tonnes
+  ok  rendement nominal de D isolée (phase 10) → 17,2 %
+  ok  indice total de Sobol du rendement mécanique (phase 10) → 0,39
+  ok  rendement de B avec séparateurs seuls (phase 9) → 20,7 %
+  ok  rendement de B avec le sécheur de Dormoy (phase 9) → 16,8 %
+  ok  synthèse, écart sur l'énergie de charge mesurée → -2,5 %
+  ok  synthèse, cas de base de Dormoy non expliqué → -15,3 %
+  ok  synthèse, rendement de D → 17,1 %
+  ok  synthèse, rendement de B avec la chaleur externe → 13,9 %
+  ok  synthèse, rendement de D par −20 °C → 19,5 %
+  ok  synthèse, chaleur restante après 14 jours sous 20 cm → 50 %
+  ok  synthèse, électricité livrée après 56 jours → 29,7 kWh
+  ok  synthèse, rendement de D à −20 °C air aspiré dehors → 19,4 %
+  ok  synthèse, indice de Sobol du rendement mécanique → 0,39
+  ok  synthèse, nombre de modules du centre d'urgence → 192 modules
+  ok  synthèse, masse de la flotte → 710 t
+  ok  synthèse, rendement de la centrale de Shi → 65,0 %
+
+===== generer_tout 2026-11-28 16:28 : verifier =====
+  ok  rendement de D (phase 11, Dormoy avec gravier) → 17,1 %
+  ok  rendement de D par −20 °C (phase 11) → 19,5 %
+  ok  chaleur restante après 14 jours sous 20 cm (phase 11, transport) → 50 %
+  ok  électricité livrée après 7 jours sous 20 cm (phase 11) → 39,0 kWh
+  ok  nombre de modules du centre d'urgence (phase 11) → 192 modules
+  ok  masse de la flotte (phase 11) → 710 tonnes
+  ok  rendement nominal de D isolée (phase 10) → 17,2 %
+  ok  indice total de Sobol du rendement mécanique (phase 10) → 0,39
+  ok  rendement de B avec séparateurs seuls (phase 9) → 20,7 %
+  ok  rendement de B avec le sécheur de Dormoy (phase 9) → 16,8 %
+  ok  synthèse, écart sur l'énergie de charge mesurée → -2,5 %
+  ok  synthèse, cas de base de Dormoy non expliqué → -15,3 %
+  ok  synthèse, rendement de D → 17,1 %
+  ok  synthèse, rendement de B avec la chaleur externe → 13,9 %
+  ok  synthèse, rendement de D par −20 °C → 19,5 %
+  ok  synthèse, chaleur restante après 14 jours sous 20 cm → 50 %
+  ok  synthèse, électricité livrée après 56 jours → 29,7 kWh
+  ok  synthèse, rendement de D à −20 °C air aspiré dehors → 19,4 %
+  ok  synthèse, indice de Sobol du rendement mécanique → 0,39
+  ok  synthèse, nombre de modules du centre d'urgence → 192 modules
+  ok  synthèse, masse de la flotte → 710 t
+  ok  synthèse, rendement de la centrale de Shi → 65,0 %

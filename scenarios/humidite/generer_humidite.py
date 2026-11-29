@@ -31,6 +31,8 @@ DOSSIER = Path(__file__).resolve().parent
 SCENARIOS = DOSSIER.parent
 ENTETE = ("# Fichier généré par scenarios/humidite/generer_humidite.py : "
           "ne pas éditer à la main.\n")
+EMPRUNT_A = ("# Emprunt (comme A.yaml) : turbine à un seul étage décrite "
+             "avec les chiffres de l'étage 3 de la DEPRAG.\n")
 
 SEPARATEUR = {"type": "secheur", "modele": "separateur",
               "efficacite_separation": "registre:separateur.efficacite"}
@@ -93,7 +95,8 @@ def main() -> None:
     for nom, brut in variantes():
         texte = yaml.safe_dump(brut, allow_unicode=True, sort_keys=False,
                                width=78)
-        (DOSSIER / nom).write_text(ENTETE + texte, encoding="utf-8")
+        entete = ENTETE + (EMPRUNT_A if nom.startswith("A_") else "")
+        (DOSSIER / nom).write_text(entete + texte, encoding="utf-8")
         print("écrit :", nom)
 
 

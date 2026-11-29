@@ -1,0 +1,4 @@
+solution,unites,energie_disponible_MWh,masse_t,volume_m3,consommable,cout_source,source
+"Modules d'air comprimé (D isolée, 190 bar)",192 modules,7.5,710.0,1125.0,47 MWh d'électricité pour charger,"1.4 à 1.8 (réservoirs seuls, 200–250 $/kWh)",Dormoy tableau 1 (Bazdar 2022)
+"Batteries lithium-ion en conteneur (Megapack 4 h, 2020)",3,9.2,76.0,90.0,8.0 MWh d'électricité pour charger,"1.8 à 2.9 (projection 2030, 245–403 $/kWh)","Tesla 2020, NREL 2023"
+Génératrices diesel Cat D100 GC (100 kW) + carburant,2 + 2.23 t de diesel,,4.2,2.6,2627 L de diesel sur 72 h,non chiffré,Caterpillar 2020

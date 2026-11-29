@@ -1,0 +1,19 @@
+etape,scenario,modele,electricite_kwh,ecart_pct
+charge 1 → 190 bar,dormoy_charge_1_190_aspiration_chaude.yaml,référence (Dormoy),386.2,0.0
+charge 1 → 190 bar,charge_compresseur_isentropique.yaml,"compresseur isentropique η_s = 0,86 (Shi)",445.3,15.302951838425694
+charge 1 → 190 bar,charge_compresseur_polytropique_rendement.yaml,"compresseur polytropique η_p = 0,88 (Tola)",465.0,20.403935784567583
+charge 1 → 190 bar,charge_compresseur_isotherme.yaml,"compresseur isotherme (borne, Baniamerian)",303.5,-21.413775245986532
+charge 1 → 190 bar,charge_refroidisseur_pincement.yaml,refroidisseurs à pincement 20 K (Tola),382.1,-1.061626100466071
+charge 1 → 190 bar,charge_refroidisseur_perte_de_charge.yaml,"isentropique + pincement 10 K + Δp 0,04 MPa (Shi)",448.3,16.079751424132578
+charge 1 → 190 bar,charge_secheur_aucun.yaml,sans sécheur,310.4,-19.627136198860697
+charge 1 → 190 bar,charge_reservoir_adiabatique.yaml,"réservoir adiabatique + 0,2 MPa (Shi)",251.6,-34.85240807871569
+décharge 190 → 55 bar,dormoy_decharge_3etages.yaml,"référence (DEPRAG, détendeur)",39.04,0.0
+décharge 190 → 55 bar,decharge_turbine_isentropique.yaml,"turbine isentropique η_s = 0,90 (Shi)",33.12,-15.163934426229513
+décharge 190 → 55 bar,decharge_turbine_polytropique_rendement.yaml,"turbine polytropique η_p = 0,86 (Tola)",32.79,-16.00922131147541
+décharge 190 → 55 bar,decharge_pression_glissante.yaml,"pression glissante, η_s constant (Shi)",38.96,-0.20491803278688087
+décharge 190 → 55 bar,decharge_flugel.yaml,pression glissante + Flügel (Zhang S.),41.05,5.148565573770487
+"cycles (stockage de chaleur, attente)",D.yaml,"gravier direct, attente 1 h sans pertes (phase 5)",41.05,0.0
+"cycles (stockage de chaleur, attente)",cycles_huile_deux_reservoirs.yaml,"huile à deux réservoirs (Tola, Wolf et Budt)",41.05,0.09999999999999787
+"cycles (stockage de chaleur, attente)",cycles_eau_sous_pression.yaml,eau sous pression 18 bar (Shi),41.05,0.09999999999999787
+"cycles (stockage de chaleur, attente)",cycles_attente_sans_pertes_14j.yaml,"gravier, 14 j sans pertes (borne)",41.22,0.0
+"cycles (stockage de chaleur, attente)",cycles_gravier_isolant_14j.yaml,"gravier, 14 j, 20 cm de laine minérale",37.37,-1.0

@@ -81,6 +81,13 @@ ETAPES: tuple[Etape, ...] = (
           "8 min", description="scénarios d'exemple (phase 11)"),
     Etape("api", (_py("docs/generer_api.py"),), "5 s",
           description="référence de l'API depuis les docstrings"),
+    Etape("registre_md", (_py("docs/generer_registre_md.py"),), "5 s",
+          description="catalogue lisible du registre (docs/registre.md)"),
+    Etape("suivi_modeles", (_py("docs/generer_suivi_modeles.py"),), "20 s",
+          description="suivi des modèles (docs/suivi-modeles.md)"),
+    Etape("synthese", (_py("rapports/synthese.py"),), "2 min",
+          description="constats, comparaisons, figures finales, écarts, "
+                      "limites, annexes (phase 14)"),
     Etape("verifier", (), "1 s",
           description="chiffres des pages d'explication contre les "
                       "rapports (docs/chiffres_cles.yaml)"),

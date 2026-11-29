@@ -258,10 +258,22 @@ references = [
 P = []
 
 
+EXPLICITE: dict[str, dict[str, str]] = {}
+"""Surcharges du classement automatique (phase 13) : id → colonnes."""
+
+
 def p(id_, nom, valeur, unite, source, loc, niveau, conditions="", notes="",
-      vmin="", vmax=""):
+      vmin="", vmax="", categorie=None, installation=None, composant=None,
+      equipement=None):
     P.append((id_, nom, valeur, vmin, vmax, unite, source, loc, conditions,
               niveau, notes))
+    forces = {k: v for k, v in (("categorie", categorie),
+                                ("installation", installation),
+                                ("composant", composant),
+                                ("equipement", equipement))
+              if v is not None}
+    if forces:
+        EXPLICITE[id_] = forces
 
 
 # --- Compresseur (Sauer WP4351 Basic) ---------------------------------
@@ -1426,16 +1438,53 @@ def main() -> None:
         w.writerow(["id", "auteurs", "annee", "titre", "revue", "doi_ou_url",
                     "type", "acces", "fichier_local", "notes"])
         w.writerows(references)
+    ids = [x[0] for x in P]
+    doublons = {i for i in ids if ids.count(i) > 1}
+    if doublons:
+        raise SystemExit(f"identifiants en double : {sorted(doublons)}")
+    # --- classement (phase 13) : catégorie, installation, composant,
+    # équipement par règles, usages calculés ------------------------------
+    import sys as _sys
+    _sys.path.insert(0, str(out))
+    from classification import (  # noqa: E402
+        CATEGORIES,
+        COMPOSANTS_HORS_FABRIQUES,
+        TYPES_FABRIQUES,
+        classer,
+        usages,
+    )
+    racine = out.parent.parent
+    emplois = usages(ids, racine)
+    lignes = []
+    compte: dict[str, int] = {}
+    for ligne in P:
+        id_, niveau, source, unite = ligne[0], ligne[9], ligne[6], ligne[5]
+        cat, inst, comp, equip = classer(id_, niveau, source, unite)
+        forces = EXPLICITE.get(id_, {})
+        cat = forces.get("categorie", cat)
+        inst = forces.get("installation", inst)
+        comp = forces.get("composant", comp)
+        equip = forces.get("equipement", equip)
+        if cat not in CATEGORIES:
+            raise SystemExit(f"{id_} : catégorie « {cat} » hors de "
+                             f"{CATEGORIES}")
+        if comp not in TYPES_FABRIQUES + COMPOSANTS_HORS_FABRIQUES:
+            raise SystemExit(f"{id_} : composant « {comp} » inconnu")
+        if not inst:
+            raise SystemExit(f"{id_} : installation vide")
+        compte[cat] = compte.get(cat, 0) + 1
+        lignes.append((*ligne, cat, inst, comp, equip, emplois[id_]))
     with open(out / "parametres.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["id", "nom", "valeur", "valeur_min", "valeur_max",
                     "unite", "source_id", "localisation", "conditions",
-                    "niveau_preuve", "notes"])
-        w.writerows(P)
-    ids = [x[0] for x in P]
-    doublons = {i for i in ids if ids.count(i) > 1}
+                    "niveau_preuve", "notes", "categorie", "installation",
+                    "composant", "equipement", "utilise_par"])
+        w.writerows(lignes)
+    orphelins = sum(1 for lg in lignes if not lg[-1])
     print(f"{len(references)} références ; {len(P)} paramètres ; "
-          f"doublons : {doublons or 'aucun'}")
+          f"catégories : {dict(sorted(compte.items()))} ; "
+          f"orphelins : {orphelins}")
 
 
 if __name__ == "__main__":

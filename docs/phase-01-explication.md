@@ -1,6 +1,6 @@
 # Phase 1 : la charge, ou comment 396 kWh d'électricité deviennent 1200 kg d'air à 190 bar
 
-*Explication pour un élève de 16 ans. Phase 1 du simulateur, novembre 2026. Les formules citées (F04, F05…) sont détaillées dans `formules.md`.*
+*Explication en langage simple (niveau secondaire 5). Phase 1 du simulateur, novembre 2026. Les formules citées (F04, F05…) sont détaillées dans `formules.md`.*
 
 ## Ce que fait le module
 
@@ -84,7 +84,7 @@ Quand une seule hypothèse, déduite d'une mesure indépendante, répare trois �
 
 ## Ce qu'on ne sait pas encore
 
-- La forme exacte des courbes de rapport de pression des étages 3 et 4 (figure 8 de Dormoy), qu'on a supposée droite. L'élève doit numériser cette figure pour trancher.
+- La forme exacte des courbes de rapport de pression des étages 3 et 4 (figure 8 de Dormoy), qu'on a supposée droite. Il reste à numériser cette figure (WebPlotDigitizer, voir `data/validation/dormoy/A_NUMERISER.md`) pour trancher.
 - La température de l'air qui ventile les refroidisseurs (20 °C supposés).
 - La température de l'air dans le réservoir pendant la charge : Dormoy ne publie pas la courbe.
 

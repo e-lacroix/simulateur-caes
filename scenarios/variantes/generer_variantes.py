@@ -277,6 +277,20 @@ def variantes() -> list[tuple[str, dict[str, Any]]]:
         "débit et le rendement de la turbine DEPRAG suivent la pression du "
         "réservoir ; très loin du point nominal (40 bar) au début.")
     out.append(("decharge_flugel.yaml", b))
+    for modele, desc in (
+        ("cheayb", "Détendeur à la relation semi-empirique de Cheayb et "
+                   "al. (éq. 15 de Dormoy, F16, 25 à 150 bar) au lieu du "
+                   "laminage isenthalpique ; mêmes trois étages."),
+        ("isotherme", "Détendeur isotherme : diagnostic seulement (l'air "
+                      "garde sa température, ce qui n'est pas physique) ; "
+                      "borne pour mesurer ce que coûte le refroidissement "
+                      "du laminage."),
+    ):
+        b = copy.deepcopy(decharge)
+        b["composants"]["detendeur"]["modele"] = modele
+        b["nom"] = f"decharge_detendeur_{modele}"
+        b["description"] = desc
+        out.append((f"decharge_detendeur_{modele}.yaml", b))
 
     # --- cycles --------------------------------------------------------------
     def cycles_deux_reservoirs(nom: str, bloc: dict, desc: str) -> None:

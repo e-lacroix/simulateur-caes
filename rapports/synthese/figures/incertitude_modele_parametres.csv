@@ -1,0 +1,5 @@
+grandeur,source,bas,haut,reference,etendue_relative_pct
+électricité de charge (kWh),"choix du modèle (phase 7, compresseur, refroidisseur)",382.1,465.0,386.2,21.465561885033658
+électricité de charge (kWh),"plages du registre (phase 10, 5–95 %)",223.4,252.6,386.2,7.5608493008803705
+électricité livrée (kWh),"choix du modèle (phase 7, turbine, détente)",32.79,38.96,39.04,15.804303278688531
+électricité livrée (kWh),"plages du registre (phase 10, 5–95 %)",40.01,40.7,39.04,1.7674180327868976

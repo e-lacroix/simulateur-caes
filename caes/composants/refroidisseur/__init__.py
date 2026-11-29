@@ -27,6 +27,7 @@ from caes.composants.base import (
     ErreurComposant,
     EtatAir,
     Flux,
+    SpecParametre,
 )
 from caes.composants.humidite import mettre_a_l_equilibre
 from caes.composants.refroidisseur.pincement import refroidir_pincement
@@ -39,6 +40,29 @@ if TYPE_CHECKING:
 class Refroidisseur(Composant):
     TYPE = "refroidisseur"
     MODELES = ("efficacite", "pincement")
+    SPECS = (
+        SpecParametre("efficacite", "efficacité NTU constante (ou "
+                      "efficacite_min/max avec p_min/p_max)", "-", False,
+                      ("efficacite",)),
+        SpecParametre("efficacite_min", "efficacité à p_min (loi "
+                      "linéaire en pression de refoulement)", "-", False,
+                      ("efficacite",)),
+        SpecParametre("efficacite_max", "efficacité à p_max", "-", False,
+                      ("efficacite",)),
+        SpecParametre("p_min", "pression de refoulement de la borne "
+                      "basse", "Pa", False, ("efficacite",)),
+        SpecParametre("p_max", "pression de refoulement de la borne "
+                      "haute", "Pa", False, ("efficacite",)),
+        SpecParametre("pincement", "écart minimal entre l'air sorti et "
+                      "la source froide (F37)", "K", modeles=("pincement",)),
+        SpecParametre("perte_de_charge", "perte de charge de "
+                      "l'échangeur (défaut 0)", "Pa", False),
+        SpecParametre("T_seuil_chaleur_utile", "seuil au-dessus duquel "
+                      "la chaleur retirée est comptée « utile »", "K",
+                      False),
+        SpecParametre("recuperation_vers", "nom du stockage qui reçoit "
+                      "la chaleur retirée", "texte", False),
+    )
 
     def __init__(self, nom: str, parametres: dict[str, Any],
                  provenance: dict[str, str] | None = None) -> None:

@@ -1,6 +1,6 @@
 # Phase 7 : plusieurs modèles pour une même chose, et comment choisir
 
-*Explication pour un élève de 16 ans. Phase 7 du simulateur, novembre 2026. Les formules citées (F34 à F41) sont détaillées dans `formules.md` ; les modèles sont comparés dans `docs/composants/` et dans `rapports/phase7/variantes.md`.*
+*Explication en langage simple (niveau secondaire 5). Phase 7 du simulateur, novembre 2026. Les formules citées (F34 à F41) sont détaillées dans `formules.md` ; les modèles sont comparés dans `docs/composants/` et dans `rapports/phase7/variantes.md`.*
 
 ## La question
 

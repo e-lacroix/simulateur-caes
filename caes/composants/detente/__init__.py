@@ -22,7 +22,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from caes.composants.base import Composant, Contexte, EtatAir, Flux
+from caes.composants.base import (
+    Composant,
+    Contexte,
+    EtatAir,
+    Flux,
+    SpecParametre,
+)
 from caes.composants.humidite import mettre_a_l_equilibre
 from caes.detendeur import CoefficientsCheayb, ResultatDetente
 from caes.detendeur import Detendeur as ModeleDetendeur
@@ -31,6 +37,31 @@ from caes.detendeur import Detendeur as ModeleDetendeur
 class Detente(Composant):
     TYPE = "detente"
     MODELES = ("isenthalpique", "cheayb", "isotherme", "pression_glissante")
+    REGLAGES_IDEAUX = ("isotherme",)
+    SPECS = (
+        SpecParametre("p_consigne", "pression de sortie du détendeur",
+                      "Pa", modeles=("isenthalpique", "cheayb",
+                                      "isotherme")),
+        SpecParametre("ecart_min", "écart entrée-sortie minimal avant "
+                      "l'arrêt", "Pa", modeles=("isenthalpique", "cheayb",
+                                                "isotherme")),
+        SpecParametre("cheayb", "coefficients de l'éq. 15 de Dormoy "
+                      "(F16)", "bloc", False, ("isenthalpique", "cheayb",
+                                               "isotherme")),
+        SpecParametre("p_min", "pression du réservoir à l'arrêt de la "
+                      "décharge", "Pa", modeles=("pression_glissante",)),
+    ) + tuple(
+        SpecParametre(nom, "coefficient de Cheayb", "-", True,
+                      ("isenthalpique", "cheayb", "isotherme"), "cheayb")
+        for nom in ("a1", "a2", "a3", "a4", "b1", "b2", "b3", "b4")
+    ) + (
+        SpecParametre("p_min_validite", "borne basse de validité de "
+                      "Cheayb", "Pa", False, ("isenthalpique", "cheayb",
+                                              "isotherme"), "cheayb"),
+        SpecParametre("p_max_validite", "borne haute de validité", "Pa",
+                      False, ("isenthalpique", "cheayb", "isotherme"),
+                      "cheayb"),
+    )
 
     def __init__(self, nom: str, parametres: dict[str, Any],
                  provenance: dict[str, str] | None = None) -> None:

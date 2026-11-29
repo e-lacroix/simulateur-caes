@@ -34,6 +34,7 @@ from caes.composants.base import (
     ErreurComposant,
     EtatAir,
     Flux,
+    SpecParametre,
 )
 from caes.composants.compresseur.isotherme import comprimer_isotherme
 from caes.composants.humidite import mettre_a_l_equilibre
@@ -150,6 +151,62 @@ class Compresseur(Composant):
     TYPE = "compresseur"
     MODELES = ("polytropique_dormoy", "isentropique",
                "polytropique_rendement", "isotherme")
+    REGLAGES_IDEAUX = ("isotherme",)
+    SPECS = (
+        SpecParametre("etages", "liste des étages (au moins un ; deux "
+                      "pour polytropique_dormoy)", "bloc"),
+        SpecParametre("rendement_electrique", "rendement du moteur "
+                      "électrique", "-"),
+        SpecParametre("debit_volumique_aspire", "débit volumique aspiré "
+                      "(ou débit massique)", "m3/s", False),
+        SpecParametre("debit_massique_aspire", "débit massique aspiré "
+                      "imposé", "kg/s", False),
+        SpecParametre("pression_refoulement_min", "pression de "
+                      "refoulement minimale (soupape)", "Pa",
+                      modeles=("polytropique_dormoy",)),
+        SpecParametre("pression_refoulement_max", "pression de "
+                      "refoulement maximale calibrée", "Pa",
+                      modeles=("polytropique_dormoy",)),
+        SpecParametre("rendement_mecanique_min", "rendement mécanique à "
+                      "la pression minimale (loi linéaire)", "-",
+                      modeles=("polytropique_dormoy",)),
+        SpecParametre("rendement_mecanique_max", "rendement mécanique à "
+                      "la pression maximale", "-",
+                      modeles=("polytropique_dormoy",)),
+        SpecParametre("rendement_mecanique", "rendement mécanique "
+                      "constant", "-", modeles=("isentropique",
+                                                "polytropique_rendement",
+                                                "isotherme")),
+        SpecParametre("pression_refoulement_min", "pression de "
+                      "refoulement minimale (défaut 0)", "Pa", False,
+                      ("isentropique", "polytropique_rendement",
+                       "isotherme")),
+        SpecParametre("rendement_isentropique", "rendement isentropique "
+                      "commun aux étages", "-", modeles=("isentropique",)),
+        SpecParametre("rendement_polytropique", "rendement polytropique "
+                      "commun aux étages", "-",
+                      modeles=("polytropique_rendement",)),
+        SpecParametre("indice_polytropique", "indice polytropique de "
+                      "l'étage (F04)", "-", modeles=("polytropique_dormoy",),
+                      bloc="etages"),
+        SpecParametre("rapport_pression", "rapport de pression fixe de "
+                      "l'étage", "-", False, bloc="etages"),
+        SpecParametre("rapport_pression_min", "rapport minimal de "
+                      "l'avant-dernier étage (loi linéaire)", "-", False,
+                      ("polytropique_dormoy",), "etages"),
+        SpecParametre("rapport_pression_max", "rapport maximal de "
+                      "l'avant-dernier étage", "-", False,
+                      ("polytropique_dormoy",), "etages"),
+        SpecParametre("T_sortie", "température de sortie visée de "
+                      "l'étage (le rapport en découle)", "K", False,
+                      ("isentropique", "polytropique_rendement",
+                       "isotherme"), "etages"),
+        SpecParametre("rendement_isentropique", "rendement propre à "
+                      "l'étage", "-", False, ("isentropique",), "etages"),
+        SpecParametre("rendement_polytropique", "rendement propre à "
+                      "l'étage", "-", False, ("polytropique_rendement",),
+                      "etages"),
+    )
 
     def __init__(self, nom: str, parametres: dict[str, Any],
                  provenance: dict[str, str] | None = None) -> None:

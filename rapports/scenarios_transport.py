@@ -52,7 +52,9 @@ APPOINT = EXEMPLE / "transport_appoint.yaml"
 DUREES_J = (7, 14, 21, 28, 42, 56)
 EPAISSEURS_CM = (10, 20, 40)
 ECHELLES = (1, 4, 16)
-FUITES_PCT = (0.0, 0.5, 2.0)
+FUITES_PCT = (0.0, None, 2.0)
+"""Fuites balayées en % par jour ; None = valeur du registre
+(reservoir.fuite_par_jour, hypothèse)."""
 
 
 def _modifs(duree_j: float, epaisseur_cm: float | None = None,
@@ -133,6 +135,8 @@ def main(argv: list[str] | None = None) -> int:
     t0 = time.perf_counter()
     reg = Registre.charger()
     DOSSIER.mkdir(parents=True, exist_ok=True)
+    fuites = [reg.si("reservoir.fuite_par_jour") * 100 if f is None
+              else f for f in FUITES_PCT]
 
     def rappel(i: int, n: int, r: ResumeSimulation) -> None:
         etat = "" if r.valide else f" ÉCHEC {r.erreur[:70]}"
@@ -153,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     for ech in ECHELLES:
         lot.append(_modifs(28, 20, echelle=ech))
         cles.append(("echelle", ech, 28))
-    for fu in FUITES_PCT:
+    for fu in fuites:
         lot.append(_modifs(28, 20, fuite_pct=fu))
         cles.append(("fuite", fu, 28))
     print(f"lot principal : {len(lot)} simulations, {args.procs} processus")
@@ -283,7 +287,7 @@ def main(argv: list[str] | None = None) -> int:
     L.append("| Fuite | Air perdu (kg) | Masse au début de la décharge (kg) "
              "| Électricité livrée (kWh) | Rendement |")
     L.append("|---|---|---|---|---|")
-    for fu in FUITES_PCT:
+    for fu in fuites:
         r = res[("fuite", fu, 28)]
         if not r.valide:
             L.append(f"| {fu} %/j | échec : {r.erreur[:60]} |" + " |" * 3)

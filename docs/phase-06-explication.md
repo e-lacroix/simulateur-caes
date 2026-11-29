@@ -1,6 +1,6 @@
 # Phase 6 : des briques interchangeables assemblées par un fichier
 
-*Explication pour un élève de 16 ans. Phase 6 du simulateur, novembre 2026. Les formules citées (F32, F33) sont détaillées dans `formules.md` ; le format des fichiers est décrit dans `scenarios/README.md`.*
+*Explication en langage simple (niveau secondaire 5). Phase 6 du simulateur, novembre 2026. Les formules citées (F32, F33) sont détaillées dans `formules.md` ; le format des fichiers est décrit dans `scenarios/README.md`.*
 
 ## La question
 

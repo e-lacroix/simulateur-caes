@@ -1,6 +1,6 @@
 # Phase 2 : la décharge, ou comment l'air comprimé redevient de l'électricité
 
-*Explication pour un élève de 16 ans. Phase 2 du simulateur, novembre 2026. Les formules citées (F15 à F20) sont détaillées dans `formules.md`.*
+*Explication en langage simple (niveau secondaire 5). Phase 2 du simulateur, novembre 2026. Les formules citées (F15 à F20) sont détaillées dans `formules.md`.*
 
 ## Ce que fait le module
 

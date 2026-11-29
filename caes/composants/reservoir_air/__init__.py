@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from caes.composants.base import Composant, Contexte, EtatAir
+from caes.composants.base import SpecParametre, Composant, Contexte, EtatAir
 from caes.proprietes import Air
 from caes.composants.compresseur import PRECISION_CACHE_PA
 from caes.composants.humidite import point_de_rosee, w_saturation
@@ -32,6 +32,25 @@ TOLERANCE_ENTREE_PA = PRECISION_CACHE_PA
 class ReservoirAir(Composant):
     TYPE = "reservoir_air"
     MODELES = ("K_global", "paroi", "adiabatique")
+    SPECS = (
+        SpecParametre("volume", "volume intérieur", "m3"),
+        SpecParametre("surface", "surface d'échange", "m2"),
+        SpecParametre("K_global", "coefficient global air-ambiant (F12) "
+                      "; lu par le modèle K_global, ignoré par les autres "
+                      "(0 par défaut)", "W/m2K", False),
+        SpecParametre("h_int", "convection intérieure air-paroi (F12, "
+                      "éq. 21) ; modèle paroi", "W/m2K", False),
+        SpecParametre("h_ext", "convection extérieure paroi-ambiant ; "
+                      "modèle paroi", "W/m2K", False),
+        SpecParametre("capacite_thermique_paroi", "capacité thermique "
+                      "de la paroi ; modèle paroi", "J/K", False),
+        SpecParametre("p_max", "pression maximale admise (avertissement)",
+                      "Pa", False),
+        SpecParametre("fuite_par_jour", "fraction de la masse perdue par "
+                      "jour pendant l'attente (défaut 0)", "-", False),
+        SpecParametre("surpression_entree", "surpression exigée à "
+                      "l'entrée (défaut 0)", "Pa", False),
+    )
     A_UN_ETAT = True
 
     def __init__(self, nom: str, parametres: dict[str, Any],

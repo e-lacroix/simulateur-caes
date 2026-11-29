@@ -2,6 +2,80 @@
 
 *Mis à jour à la fin de chaque session. Le plus récent en haut.*
 
+## 2026-11-28 : phase 14 terminée (analyse des résultats, graphiques et annexes)
+
+*Prompt `phase13-analyse-des-resultats.md`, numéroté 14 ici parce que le numéro 13 a été pris par le registre lisible (décision notée le même jour). Aucun rapport, texte d'affiche, discours ni réponse pour le jury n'est rédigé : matériel d'analyse seulement.*
+
+### Exigences d'Expo-sciences retenues
+
+L'utilisateur n'avait pas les exigences sous la main (question posée avant de commencer) : choix sobres, écrits dans `rapports/synthese/README.md`. Annexes en Markdown lisible en A4 (aucun outil PDF installé : pas de pandoc ni de weasyprint ; aucune dépendance ajoutée) ; figures PNG 300 dpi et SVG, version affiche lisible à 1,5 m (polices 13 à 18 pt, une idée par titre) ; aide reçue déjà déclarée dans `README.md`. À remplacer par les règles officielles quand l'utilisateur les aura.
+
+### Fait
+
+- **`rapports/synthese.py`** (étape `synthese` de `generer_tout.py`, entre `exemples` et `verifier`, ≈ 1 min sans simulation, ≈ 2 min avec) → `rapports/synthese/` : `README.md` (quel fichier répond à quoi), `constats.md` (neuf fiches : question, chiffres clés, figure, preuve, confiance, ce qui pourrait changer), `comparaisons.md` + quatre CSV (architectures A à E avec masse et volume ; choix de modèle = incertitude due au modèle ; littérature regroupée par question avec la clé d'explication ; autres technologies), `figures.md` + `figures/` (onze figures × annexe et affiche × PNG et SVG + CSV des données ; PNG et SVG non suivis par git), `ecarts-litterature.md` (21 écarts > 5 % avec cause et ce qui permettrait de trancher, cas de base non expliqué avec les pistes écartées, onze incohérences des publications avec le calcul refaisable, apports), `limites.md` (données ; modèles avec l'état du suivi et les avertissements comptés sur 662 simulations ; 27 hypothèses et calibrations classées par leur indice de Sobol), `annexes/` (A registre : références et paramètres lus par les scénarios ; B tableau de bord ; C 47 fiches de formules avec niveau et source ; D reproductibilité : commit, versions, durées, vérification).
+- Tout est relu dans les rapports existants (tableaux Markdown et CSV) ; une seule simulation nouvelle : D avec l'air aspiré dehors à −20, −10, 0, 10, 20, 30 °C (deux cycles, `figures/effet_temperature.csv`, `--sans-simulation` pour le réutiliser).
+- **Chiffres clés** : douze entrées ajoutées à `docs/chiffres_cles.yaml` sur `constats.md` (22 au total, toutes retrouvées).
+- Tests `tests/test_synthese.py` (5 : génération, fiches et fichiers de chaque figure, fichiers cités par les constats, chiffres clés, écarts > 5 % et limites) ; 312 au total. `docs/phase-14-explication.md` (lire et refaire chaque figure).
+
+### Figures retenues (11) et écartées
+
+Retenues : validation contre les cinq mesures de Dormoy ; écarts du tableau de bord (51 barres, verdict en couleur) ; cascade « 1000 unités » de D (neuf postes) ; rendements A à E sous les deux définitions ; chaleur restante selon la durée et l'isolant ; effet de la température extérieure (nouvelle) ; tornade ; Sobol ; front de Pareto ; incertitude du modèle contre celle des données ; masse de trois solutions pour le centre d'urgence (résultat négatif). Écartées, avec la raison dans `figures.md` : cascades A à E (redondantes), givre selon le climat (une ligne de constat), dimensionnement des cuves (chiffres dans le constat 3), courbes du module et de la flotte (annexe du scénario), histogramme des incertitudes (remplacé par la figure 10).
+
+### Constats en une ligne chacun (détail et preuves dans `constats.md`)
+
+1. Mesures de Dormoy reproduites de −2,5 à +0,2 % ; 30 / 20 / 1 sur 51 ; cas de base −15,3 % non expliqué. 2. Sur 1000 unités d'exergie, D en rend 171 ; moteur et mécanique 326, détendeur 71, turbines 112. 3. A 4,3 %, B 16,8 % (13,9 % avec la chaleur), D 17,1 % sans chaleur achetée. 4. 50 % de la chaleur après 14 jours sous 20 cm, 7 % après 56 ; 29,7 kWh livrés contre 40,6. 5. D à −20 °C : 19,4 % (deux cycles) mais air rejeté −38 °C ; sécheur nécessaire partout. 6. Sobol : rendement mécanique 0,39, cuves 0,28, pression 0,26 ; rendement 17,2 % ± 1,05. 7. Front de 24,4 kWh / 2 111 kg à 55,3 kWh / 3 947 kg ; D de départ dominé. 8. 192 modules et 710 t contre 76 t de batteries : négatif. 9. Shi 65,0 % contre D 17,1 %, quatre choix de modèle.
+
+### Questions ouvertes
+
+- Les exigences officielles d'Expo-sciences (format des annexes, affiche, aide reçue) restent à obtenir ; les choix sobres sont à ajuster ensuite.
+- La figure de l'effet de la température est à deux cycles (pas au régime stable) : à refaire à quatre cycles si elle va sur l'affiche.
+- Une version PDF des annexes demanderait un outil (pandoc) : décision de l'utilisateur.
+- Le rapport, l'affiche et la présentation sont à écrire par l'auteur à partir de ce matériel.
+
+## 2026-11-28 : documentation sans « l'élève » (rédaction seulement)
+
+*Prompt `documentation-sans-l-eleve.md`. Aucun code de calcul ni résultat ne change.*
+
+### Fait
+
+- **Repérage** : recherche de « élève » (toutes casses, avec et sans accent) dans `.md`, `.py`, `.yaml`, `.csv` hors `.venv/` : 23 occurrences, dont 3 dans `CLAUDE.md`, 3 dans `JOURNAL.md` (historique, non touché), 17 dans la documentation.
+- **20 remplacements** dans 18 fichiers : les quatorze pages `docs/phase-00` à `phase-13-explication.md` (sous-titre « *Explication pour un élève de 16 ans.* » → « *Explication en langage simple (niveau secondaire 5).* », suite de la phrase inchangée) ; `docs/phase-01-explication.md` (« L'élève doit numériser cette figure » → « Il reste à numériser cette figure (WebPlotDigitizer, voir `A_NUMERISER.md`) ») ; `data/validation/dormoy/A_NUMERISER.md` (mode d'emploi « pour numériser une figure ») ; `README.md` (« explications en langage simple ») ; `docs/ajouter-une-etude.md` (« une version en langage simple et une version technique ») ; `CLAUDE.md` (« résumé en langage simple » dans la règle d'ajout d'étude ; le niveau visé « pour un élève de 16 ans » reste une consigne pour l'assistant, et la règle Pédagogie dit maintenant que les pages annoncent leur niveau sans désigner leur lecteur, qu'une tâche restante s'écrit « il reste à… », que l'auteur se dit « l'auteur » ou « nous »).
+- **Garde-fou** : `tests/test_phase12.py::test_documentation_ne_designe_pas_l_eleve` refuse le mot dans `README.md`, `docs/`, `data/validation/`, `rapports/*.py`, `validation/*.py`, `scenarios/`, `caes/` (exceptions commentées : `CLAUDE.md`, `JOURNAL.md`) et vérifie que chaque page d'explication annonce « langage simple ». Première version attrapée par « relève » : motif à frontières de mot. 307 tests.
+- `generer_tout.py --etapes verifier` : 10/10 chiffres retrouvés (les sous-titres modifiés n'en contenaient pas).
+
+### Décisions et suites
+
+- **Déclaration de l'aide reçue** : la question a été posée à l'utilisateur (mention proposée dans `README.md` : « Code et documentation écrits avec l'assistance de Claude (Anthropic) ; choix scientifiques, vérification et interprétation par l'auteur. »). **Réponse de l'utilisateur (28 novembre 2026) : oui, texte proposé** ; la mention est écrite dans `README.md` (section « Aide reçue »). À reprendre dans le rapport.
+- **Fiches d'études à revoir avec l'accord de l'utilisateur** (hors dépôt, non touchées) : le mot « élève » apparaît dans `../Études/études/others/offshore/maths-expliquees-sec5.md`, `others/wang-2020-…/maths-et-principes.md`, `openai/resume-pour-claude.md`, `plan-simulateur/plan-v2.md`, `plan-simulateur/analyse-plan.md` et plusieurs prompts (`00-consignes-communes.md`, `01-phase0…`, `09-phase8…`, `14-phase13-rapport-jury.md`, `phase13-analyse-des-resultats.md`, `registre-lisible-…`) ; les fichiers `resume-secondaire5.md`, `resume-16-ans.md`, `resume-13-ans.md`, `maths-secondaire5.md` et `maths-vulgarisees-secondaire5.md` annoncent déjà un niveau dans leur nom. Même règle : annoncer le niveau, pas le lecteur.
+
+## 2026-11-28 : phase 13 terminée (registre lisible et suivi des modèles)
+
+*Prompt `registre-lisible-et-suivi-des-modeles.md`. Aucun résultat ne change, aucun identifiant n'est renommé, aucune valeur modifiée ; `tests/test_non_regression.py` reste à 0,00000 %.*
+
+### Fait
+
+- **Cinq colonnes au registre** (`data/registre/parametres.csv`, 16 colonnes) : `categorie` (obligatoire, parmi `equipement`, `resultat_publie`, `cas_d_etude`, `comparaison`, `propriete_physique`, `hypothese`), `installation` (`dormoy`, `tola`, `shi`, `zhangS`, `generique`, `megapack`, `groupe_diesel`), `composant` (type de `FABRIQUES` ou `materiau`, `air`, `ambiance`, `aucun`), `equipement` (en clair), `utilise_par` (**calculé** : scénarios citant `registre:<id>`, fichiers de code citant l'identifiant, y compris par préfixe construit ; les tests ne comptent pas). Règles dans `data/registre/classification.py` (préfixes, jetons « energie / rte / puissance / durée », niveau de preuve, table `EQUIPEMENTS`, surcharges `SURCHARGES`) ; surcharge possible par `p(..., categorie=...)` ; le générateur refuse une catégorie hors liste, un composant inconnu ou une installation vide. `Registre` lit les colonnes sans casser les anciens appels (`par_categorie`, `orphelins`, `Parametre.orphelin`).
+- **Emprunts rendus visibles** : commentaire YAML dans `A.yaml`, `dormoy_decharge_base.yaml` et les scénarios `humidite/A_*` (turbine à un étage décrite avec l'étage 3 de la DEPRAG).
+- **Description déclarative des paramètres** : `SpecParametre` et `Composant.SPECS` (nom, description, unité SI, obligatoire, modèles concernés, sous-bloc `etages` / `cheayb` / `isolation`) pour les neuf types et 28 modèles ; `REGLAGES_IDEAUX` par type ; `avis_parametres()` signale les clés qu'un modèle ne lit pas, branché dans `Installation.verifier()` (donc `python -m caes verifier`) ; le réservoir déclare ses quatre paramètres thermiques pour tous ses modèles (les scénarios les portent tous).
+- **`docs/registre.md`** (généré par `docs/generer_registre_md.py`) : schéma de la chaîne (pas d'hélice ; moteur et génératrice réduits à un rendement électrique), glossaire pour l'élève, résumé chiffré, entrées par installation → équipement → paramètre avec « utilisé par », valeurs de comparaison avec le verdict du tableau de bord quand la valeur s'y retrouve, cas d'étude, points de comparaison, propriétés, hypothèses, orphelins avec raison probable.
+- **`docs/suivi-modeles.md`** (généré par `docs/generer_suivi_modeles.py`) : tableau récapitulatif composant × modèle × état × scénarios (variantes à part) × lignes de validation × tests × fiches, liste de ce qui manque, puis une fiche par modèle (description lue dans la docstring du paquet, fichiers et fiches `#Fxx` du code, paramètres de `SPECS`, machines du registre, scénarios, tests par recherche du nom ou d'un scénario, lignes de validation filtrées par le composant désigné, avertissements extraits par `ast` des appels `avertir()`). État = plus haut niveau atteint.
+- Deux variantes de décharge ajoutées pour que chaque modèle ait un scénario : `decharge_detendeur_cheayb.yaml`, `decharge_detendeur_isotherme.yaml`. Docstring du paquet sécheur réécrite par modèle. Le balayage des fuites du scénario de transport lit sa valeur centrale au registre.
+- **Intégration** : étapes `registre_md` et `suivi_modeles` dans `generer_tout.py` (après `api`) ; `tests/test_registre_lisible.py` (8) : colonnes remplies et valeurs admises, usages calculés, catégories d'exemples, générateur, `registre.md` et `suivi-modeles.md` identiques à leur régénération, chaque modèle présent et complet (description, fiche, page, scénario, test), aucun scénario avec une clé inconnue, clé inconnue signalée. 306 tests. Liens dans `README.md`, `docs/demarrage.md`, `CLAUDE.md` ; liste de contrôle de `ajouter-un-composant.md` (SPECS, docstring par modèle, suivi) et `ajouter-une-etude.md` (catégorie, installation, composant, équipement). `docs/phase-13-explication.md` (le rendement mécanique de l'étage 1 de la DEPRAG suivi de bout en bout).
+
+### Chiffres du résumé
+
+- 377 paramètres : `equipement` 130, `resultat_publie` 118, `propriete_physique` 43, `cas_d_etude` 41, `hypothese` 23, `comparaison` 22 ; par installation : Dormoy 197, Tola 66, Shi 53, générique 40, Megapack 8, D100 GC 7, Zhang S. 6 ; par composant : aucun 92, turbine 76, compresseur 56, réservoir 51, stockage 34, refroidisseur 22, détente 14, matériau 11, air 8, ambiance 7, sécheur 6.
+- **89 orphelins** (cités par aucun scénario ni code) : caractéristiques de fiches techniques non lues (compresseur, bouteilles, DEPRAG), analyses paramétriques de Dormoy non reproduites (`cas_Tamb`, `cas_pmax`, `cas_n`), chiffres cités seulement dans `docs/` (vitesse de rotation, humidité), points de comparaison non repris (`megapack.puissance`, `groupe_diesel.pci`).
+- **28 modèles** : validé sur mesure 8 (compresseur polytropique, refroidisseur efficacité, sécheur perte_debit, perte_debit fraction, réservoir K_global et paroi, détente isenthalpique et cheayb) ; validé sur simulation publiée 12 (dont 2 réglages idéaux : source_externe, sans_pertes) ; testé non validé 8 (dont 4 réglages idéaux) ; non testé 0. Sans ligne de validation : séparateur, huile à deux réservoirs, Flügel, pertes pendant l'attente.
+
+### Questions ouvertes (décisions de l'utilisateur)
+
+1. **Renommage des identifiants** vers `<composant>.<equipement>.<sous_partie>.<grandeur>` (par exemple `turbine.deprag_3etages.etage1.rendement_mecanique`) : 126 identifiants référencés dans 60 scénarios ; il faudrait une table d'alias (ancien → nouveau) lue par `_resoudre_registre` pendant une transition, puis une passe sur les scénarios, les scripts et `docs/chiffres_cles.yaml`. Non fait.
+2. **Composants `moteur` et `generatrice`** : aujourd'hui un `rendement_electrique` par machine ou par étage ; en faire des composants permettrait un rendement variable avec la charge et des pertes à part. Non fait.
+3. **Plages génériques `<composant>.generique.*`** pour des machines hypothétiques (rendements typiques par taille), utiles aux analyses de la phase 10 et aux scénarios sans fabricant. Non fait.
+4. **Sort des orphelins** : garder (documentation de la machine), déplacer vers un fichier de « caractéristiques descriptives », ou supprimer ; la liste est dans `docs/registre.md` section 6.
+5. Numérotation : cette phase prend le numéro 13 (à la suite) ; le « rapport et jury » du plan devient la phase 14 (README mis à jour en ce sens).
+
 ## 2026-11-22 : phase 12 terminée (documentation pour chercheurs et reproductibilité)
 
 ### Fait

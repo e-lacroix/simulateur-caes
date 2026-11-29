@@ -1,6 +1,6 @@
 # Phase 9 : l'eau dans l'air, le givre dans la turbine
 
-*Explication pour un élève de 16 ans. Phase 9 du simulateur, novembre 2026. Les formules citées (F42, F43) sont détaillées dans `formules.md` ; les chiffres viennent de `rapports/phase9/humidite.md`, régénéré par `python rapports/phase9_humidite.py`.*
+*Explication en langage simple (niveau secondaire 5). Phase 9 du simulateur, novembre 2026. Les formules citées (F42, F43) sont détaillées dans `formules.md` ; les chiffres viennent de `rapports/phase9/humidite.md`, régénéré par `python rapports/phase9_humidite.py`.*
 
 ## La question
 

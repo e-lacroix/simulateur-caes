@@ -34,6 +34,7 @@ from caes.composants.base import (
     EtatAir,
     Flux,
     HorsDomaine,
+    SpecParametre,
 )
 from caes.composants.humidite import mettre_a_l_equilibre
 from caes.composants.turbine.flugel import (
@@ -243,6 +244,50 @@ class EtageTurbineMaillon:
 
 class Turbine(Composant):
     TYPE = "turbine"
+    SPECS = (
+        SpecParametre("etages", "liste des étages", "bloc"),
+        SpecParametre("debit_massique", "débit massique nominal", "kg/s"),
+        SpecParametre("T_sortie_min", "température de rejet sous "
+                      "laquelle on avertit (défaut 0 °C)", "K", False),
+        SpecParametre("pression_sortie_finale", "pression de sortie du "
+                      "dernier étage (répartition égale glissante)", "Pa",
+                      False),
+        SpecParametre("rendement_isentropique", "rendement commun aux "
+                      "étages", "-", modeles=("isentropique", "flugel")),
+        SpecParametre("rendement_polytropique", "rendement commun aux "
+                      "étages", "-", modeles=("polytropique_rendement",)),
+        SpecParametre("rendement_mecanique", "rendement mécanique "
+                      "commun", "-", modeles=("isentropique",
+                                               "polytropique_rendement",
+                                               "flugel")),
+        SpecParametre("rendement_electrique", "rendement de la "
+                      "génératrice", "-", modeles=("isentropique",
+                                                   "polytropique_rendement",
+                                                   "flugel")),
+        SpecParametre("t4", "coefficient de chute de rendement de "
+                      "Flügel (F39)", "-", modeles=("flugel",)),
+        SpecParametre("p_entree", "pression d'entrée nominale de "
+                      "l'étage", "Pa", False, bloc="etages"),
+        SpecParametre("p_sortie", "pression de sortie (absente : "
+                      "répartition glissante)", "Pa", False, bloc="etages"),
+        SpecParametre("T_entree_cible", "température visée avant "
+                      "l'étage (réchauffage)", "K", False, bloc="etages"),
+        SpecParametre("T_entree_nominale", "température du point "
+                      "nominal (Flügel)", "K", False, ("flugel",), "etages"),
+        SpecParametre("indice_polytropique", "indice polytropique de "
+                      "l'étage (F17)", "-", True, ("polytropique_deprag",),
+                      "etages"),
+        SpecParametre("rendement_mecanique", "rendement mécanique de "
+                      "l'étage", "-", False, bloc="etages"),
+        SpecParametre("rendement_electrique", "rendement électrique de "
+                      "l'étage", "-", False, bloc="etages"),
+        SpecParametre("rendement_isentropique", "rendement propre à "
+                      "l'étage", "-", False, ("isentropique", "flugel"),
+                      "etages"),
+        SpecParametre("rendement_polytropique", "rendement propre à "
+                      "l'étage", "-", False, ("polytropique_rendement",),
+                      "etages"),
+    )
     MODELES = ("polytropique_deprag", "isentropique",
                "polytropique_rendement", "flugel")
 

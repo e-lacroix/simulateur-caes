@@ -19,6 +19,7 @@ from caes.composants.base import (
     Flux,
     HorsDomaine,
     Segment,
+    SpecParametre,
 )
 from caes.composants.compresseur import Compresseur, EtageCompresseur
 from caes.composants.detente import Detente
@@ -43,5 +44,5 @@ __all__ = [
     "EtageTurbineMaillon", "EtatAir", "FABRIQUES", "Flux", "HorsDomaine",
     "PerteDebit",
     "Refroidisseur", "ReservoirAir", "Secheur", "Segment",
-    "StockageChaleur", "Turbine",
+    "SpecParametre", "StockageChaleur", "Turbine",
 ]

@@ -81,6 +81,8 @@ composants:
     modele: isenthalpique
     p_consigne: registre:turbine.etage3.pression_entree
     ecart_min: registre:detendeur.ecart_pression_min
+  # Emprunt : turbine à un seul étage (3 → 1 bar) décrite avec les chiffres
+  # de l'étage 3 de la DEPRAG à 3 étages (qui travaille entre 3 et 1 bar).
   turbine:
     type: turbine
     modele: polytropique_deprag

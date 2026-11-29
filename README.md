@@ -2,6 +2,8 @@
 
 Simulateur Python du projet Expo-sciences 2026-2027. Il réunit les données des études publiées dans un registre scientifique traçable, modélise chaque composante d'une installation d'air comprimé (compression, refroidissement, séchage, réservoir, détente, turbine, stockage de chaleur, attente) avec plusieurs modèles au choix, valide chacune contre les mesures et simulations publiées, et calcule les performances de n'importe quelle configuration assemblée par fichier, dans les conditions ambiantes choisies (hiver québécois compris). Son cas de référence est le banc d'essai de Dormoy et al. (2024, ÉTS / Hydro-Québec, 190 bar), reproduit à quelques pour cent près.
 
+Aide reçue : code et documentation écrits avec l'assistance de Claude (Anthropic) ; choix scientifiques, vérification et interprétation par l'auteur.
+
 Objectif : qu'un futur chercheur puisse tester ses propres configurations et ajouter ses propres composantes ou jeux de données. Les règles du dépôt sont dans `CLAUDE.md` ; le plan (phases 6 à 13) dans `../Études/études/plan-simulateur/plan-v2.md` ; l'état d'avancement dans `JOURNAL.md`. Licence : `LICENSE` (GPL-3.0).
 
 ## Installation
@@ -29,7 +31,7 @@ pytest
 | `validation/` | Scripts qui comparent le simulateur aux références (RMSE, MAPE) |
 | `tests/` | Tests pytest : bilans, unités, cas limites |
 | `rapports/` | Tableaux et graphiques générés |
-| `docs/` | `formules.md` (catalogue des équations), `composants/` (une page par type de composant) et `phase-XX-explication.md` (explications pour l'élève) |
+| `docs/` | `formules.md` (catalogue des équations), `composants/` (une page par type de composant) et `phase-XX-explication.md` (explications en langage simple) |
 | `JOURNAL.md` | État d'avancement, écarts connus, questions ouvertes |
 
 ## Règles du projet
@@ -79,6 +81,8 @@ c.decharge.chaleur_par_source                 # kWh par source (cuve_3, externe.
 res.rendements()                              # les deux définitions du RTE
 ```
 
+Synthèse des résultats (phase 14) : `python rapports/synthese.py` → `rapports/synthese/` (constats, comparaisons, figures, écarts, limites, annexes ; `README.md` dit quel fichier répond à quoi).
+
 Scénarios d'exemple (phase 11) : `python rapports/scenarios_dormoy_gravier.py`, `scenarios_transport.py`, `scenarios_centre_urgence.py`, `scenarios_grande_echelle.py` → `rapports/scenarios/*.md` ; questions, fichiers et lecture dans `scenarios/exemples/README.md`.
 
 Analyse d'une configuration (phase 10) : `python -m caes analyser scenarios/analyse/D.yaml --sortie rapports/phase10` → `analyse.md`, `tornade.png`, `sobol.png`, `incertitudes.png`, `pareto.png` (≈ 50 min sur dix processus ; `--rapide` pour un essai).
@@ -89,7 +93,7 @@ Tableau de bord de validation (toutes les sources, une commande) : `python valid
 
 ## Tout régénérer
 
-`python generer_tout.py --liste` donne les quatorze étapes (registre, scénarios dérivés, validation, tableau de bord, rapports de phase, scénarios d'exemple, API, vérification des chiffres cités dans `docs/chiffres_cles.yaml`, tests) ; `python generer_tout.py` les lance toutes (≈ 3 h), `--sans-longs` saute la validation détaillée de Dormoy, la phase 5 et l'analyse de sensibilité. Guides pour chercheurs : `docs/demarrage.md`, `docs/ajouter-un-composant.md`, `docs/ajouter-une-etude.md`, `docs/limites-couvertes.md`, `docs/api.md`.
+`python generer_tout.py --liste` donne les quatorze étapes (registre, scénarios dérivés, validation, tableau de bord, rapports de phase, scénarios d'exemple, API, vérification des chiffres cités dans `docs/chiffres_cles.yaml`, tests) ; `python generer_tout.py` les lance toutes (≈ 3 h), `--sans-longs` saute la validation détaillée de Dormoy, la phase 5 et l'analyse de sensibilité. Guides pour chercheurs : `docs/demarrage.md`, `docs/ajouter-un-composant.md`, `docs/ajouter-une-etude.md`, `docs/limites-couvertes.md`, `docs/api.md`. Le registre en clair (quelles machines, quels chiffres sont des entrées ou des valeurs de comparaison, qui les utilise) est `docs/registre.md` ; l'état de chaque modèle de la bibliothèque (paramètres, scénarios, tests, validation) est `docs/suivi-modeles.md` ; les deux sont générés.
 
 ## Avancement
 
@@ -110,7 +114,9 @@ Voir `JOURNAL.md`.
 | 10. Sensibilité, Pareto, incertitudes | Terminée le 21 novembre 2026 (`python -m caes analyser` : tornade, indices de Sobol, propagation des plages du registre, front de Pareto NSGA-II reproductible, masse des réservoirs à paroi mince calibrée sur Dormoy ; analyse de référence sur D isolée dans `rapports/phase10/analyse.md`) |
 | 11. Scénarios d'exemple (Dormoy + gravier, transport, centre d'urgence, grande échelle, solaire) | Terminée le 22 novembre 2026 (quatre scénarios dans `scenarios/exemples/` avec rapports régénérables dans `rapports/scenarios/` ; transport : la chaleur part en exponentielle, τ ≈ 3 semaines sous 20 cm ; centre d'urgence de 72 h : 192 modules et 710 t contre 76 t de batteries, résultat négatif ; solaire non fait) |
 | 12. Documentation pour chercheurs et reproductibilité | Terminée le 22 novembre 2026 (guides `docs/demarrage.md`, `ajouter-un-composant.md`, `ajouter-une-etude.md`, `limites-couvertes.md`, API générée ; `generer_tout.py` régénère tout et vérifie les chiffres cités ; intégration continue ; `CITATION.cff` ; test par un tiers à faire) |
-| 13. Rapport et jury | À faire |
+| 13. Registre lisible et suivi des modèles | Terminée le 28 novembre 2026 (cinq colonnes de classement au registre, catalogue `docs/registre.md`, suivi `docs/suivi-modeles.md`, description déclarative des paramètres de chaque modèle et vérification des scénarios) |
+| 14. Analyse des résultats, graphiques et annexes | Terminée le 28 novembre 2026 (`python rapports/synthese.py` → `rapports/synthese/` : neuf constats avec preuves, comparaisons, onze figures finales en version annexe et affiche avec leurs CSV, écarts avec la littérature, limites, quatre annexes ; aucun texte de rapport rédigé) |
+| 15. Rapport, affiche et présentation | À écrire par l'auteur à partir de `rapports/synthese/` |
 
 Architectures : `python rapports/phase5_architectures.py` → `rapports/phase5/architectures.md`. En Python : `from caes.integre import simuler_cycles ; r = simuler_cycles("D.yaml") ; print(r.resume())`.
 

@@ -1,0 +1,11 @@
+parametre,S1,ST,ST_ic_bas,ST_ic_haut
+Rendement mécanique du compresseur (facteur),0.32,0.39,0.22,0.6
+Volume des trois cuves (facteur),0.05,0.28,0.13,0.46
+Pression maximale du réservoir,0.17,0.26,0.14,0.44
+Température ambiante,0.05,0.11,0.06,0.2
+Épaisseur de laine minérale,0.08,0.09,0.04,0.19
+Durée d'attente entre charge et décharge,-0.08,0.05,0.02,0.1
+Diamètre des particules de gravier,0.02,0.01,0.01,0.02
+Efficacité des refroidisseurs (facteur),0.0,0.01,0.0,0.02
+Rendement électrique du compresseur,0.03,0.0,0.0,0.0
+Humidité relative ambiante,0.0,0.0,,

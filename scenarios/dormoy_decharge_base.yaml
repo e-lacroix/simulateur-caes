@@ -41,6 +41,8 @@ composants:
       p_min_validite: registre:detendeur.cheayb.pression_min_validite
       p_max_validite: registre:detendeur.cheayb.pression_max_validite
 
+  # Emprunt : turbine à un seul étage (3 → 1 bar) décrite avec les chiffres
+  # de l'étage 3 de la DEPRAG à 3 étages (qui travaille entre 3 et 1 bar).
   turbine:
     type: turbine
     modele: polytropique_deprag

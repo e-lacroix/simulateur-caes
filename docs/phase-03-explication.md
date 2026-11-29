@@ -1,6 +1,6 @@
 # Phase 3 : l'exergie, ou pourquoi « la chaleur à 20 °C ne fait rien tourner »
 
-*Explication pour un élève de 16 ans. Phase 3 du simulateur, novembre 2026. Les formules citées (F21 à F24) sont détaillées dans `formules.md`.*
+*Explication en langage simple (niveau secondaire 5). Phase 3 du simulateur, novembre 2026. Les formules citées (F21 à F24) sont détaillées dans `formules.md`.*
 
 ## Le problème avec l'énergie
 

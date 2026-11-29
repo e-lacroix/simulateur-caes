@@ -47,6 +47,7 @@ from caes.composants.base import (
     ErreurComposant,
     EtatAir,
     Flux,
+    SpecParametre,
 )
 from caes.composants.humidite import mettre_a_l_equilibre
 from caes.composants.isolation import Isolant, isolant_depuis_bloc
@@ -66,6 +67,75 @@ FRACTION_BYPASS_MAX = 0.999
 
 class StockageChaleur(Composant):
     TYPE = "stockage_chaleur"
+    REGLAGES_IDEAUX = ("source_externe", "huile_ideale")
+    SPECS = (
+        SpecParametre("perte_de_charge", "perte de charge de la cuve "
+                      "(défaut 0)", "Pa", False),
+        SpecParametre("T_initiale", "température initiale imposée", "K",
+                      False),
+        SpecParametre("isolation", "isolant (F41) : materiau, "
+                      "epaisseur, conductivite, h_ext", "bloc", False,
+                      ("gravier", "huile_deux_reservoirs",
+                       "eau_sous_pression")),
+        SpecParametre("materiau", "identifiant du matériau du registre",
+                      "texte", True, ("gravier",), "isolation"),
+        SpecParametre("epaisseur", "épaisseur d'isolant", "m", True,
+                      ("gravier", "huile_deux_reservoirs",
+                       "eau_sous_pression"), "isolation"),
+        SpecParametre("conductivite", "conductivité de l'isolant (sinon "
+                      "registre)", "W/mK", False,
+                      ("gravier", "huile_deux_reservoirs",
+                       "eau_sous_pression"), "isolation"),
+        SpecParametre("h_ext", "convection extérieure (sinon "
+                      "isolation.h_ext)", "W/m2K", False,
+                      ("gravier", "huile_deux_reservoirs",
+                       "eau_sous_pression"), "isolation"),
+        SpecParametre("materiau", "matériau du lit (materiau.<nom> du "
+                      "registre)", "texte", modeles=("gravier",)),
+        SpecParametre("diametre_particule", "granulométrie propre à la "
+                      "cuve (sinon celle du matériau)", "m", False,
+                      ("gravier",)),
+        SpecParametre("volume", "volume du lit", "m3", modeles=("gravier",)),
+        SpecParametre("rapport_hauteur_diametre", "H / D de la cuve", "-",
+                      modeles=("gravier",)),
+        SpecParametre("n_cellules", "nombre de cellules du lit "
+                      "(Schumann, F25)", "-", modeles=("gravier",)),
+        SpecParametre("pression", "« etage » (air comprimé traverse la "
+                      "cuve) ou « atmospherique » (boucle d'air)", "texte",
+                      False, ("gravier",)),
+        SpecParametre("pincement", "écart minimal à l'échangeur (0 pour "
+                      "un passage direct)", "K", False, ("gravier",)),
+        SpecParametre("coefficient_perte", "pertes U vers l'ambiant "
+                      "(sinon bloc isolation)", "W/m2K", False,
+                      ("gravier", "huile_deux_reservoirs",
+                       "eau_sous_pression")),
+        SpecParametre("bypass", "contournement quand la cible est "
+                      "dépassée", "-", False, ("gravier",)),
+        SpecParametre("appoint_externe", "appoint externe quand la "
+                      "réserve idéale est vide", "-", False,
+                      ("huile_ideale",)),
+        SpecParametre("T_seuil", "seuil de récupération de la réserve "
+                      "idéale", "K", False, ("huile_ideale",)),
+        SpecParametre("pincement", "pincement des échangeurs (F40)", "K",
+                      modeles=("huile_deux_reservoirs",
+                               "eau_sous_pression")),
+        SpecParametre("masse", "masse de liquide", "kg",
+                      modeles=("huile_deux_reservoirs",
+                               "eau_sous_pression")),
+        SpecParametre("surface", "surface d'échange des réservoirs", "m2",
+                      False, ("huile_deux_reservoirs", "eau_sous_pression")),
+        SpecParametre("cp", "chaleur massique de l'huile", "J/kgK",
+                      modeles=("huile_deux_reservoirs",)),
+        SpecParametre("T_max", "température maximale de l'huile", "K",
+                      False, ("huile_deux_reservoirs",)),
+        SpecParametre("pression_cuve", "pression de l'eau (plafond "
+                      "d'ébullition)", "Pa", modeles=("eau_sous_pression",)),
+        SpecParametre("marge_ebullition", "marge sous l'ébullition", "K",
+                      False, ("eau_sous_pression",)),
+        SpecParametre("T_froid_maintenue", "réservoir froid maintenu à "
+                      "cette température (hypothèse de Shi)", "K", False,
+                      ("huile_deux_reservoirs", "eau_sous_pression")),
+    )
     MODELES = ("gravier", "huile_ideale", "source_externe",
                "huile_deux_reservoirs", "eau_sous_pression")
     MODELES_PHYSIQUES = ("gravier", "huile_deux_reservoirs",

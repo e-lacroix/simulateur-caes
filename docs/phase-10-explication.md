@@ -1,6 +1,6 @@
 # Phase 10 : quels réglages comptent, avec quelle marge d'erreur, et quels compromis
 
-*Explication pour un élève de 16 ans. Phase 10 du simulateur, novembre 2026. Les méthodes sont les fiches F44 à F46 de `formules.md` ; les chiffres viennent de `rapports/phase10/analyse.md`, régénéré par `python -m caes analyser scenarios/analyse/D.yaml --sortie rapports/phase10` (environ 50 minutes sur dix processus).*
+*Explication en langage simple (niveau secondaire 5). Phase 10 du simulateur, novembre 2026. Les méthodes sont les fiches F44 à F46 de `formules.md` ; les chiffres viennent de `rapports/phase10/analyse.md`, régénéré par `python -m caes analyser scenarios/analyse/D.yaml --sortie rapports/phase10` (environ 50 minutes sur dix processus).*
 
 ## La question
 

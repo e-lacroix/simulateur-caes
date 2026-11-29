@@ -21,6 +21,12 @@ import csv
 from dataclasses import dataclass
 from pathlib import Path
 
+CATEGORIES = ("equipement", "resultat_publie", "cas_d_etude",
+              "comparaison", "propriete_physique", "hypothese")
+"""Catégories admises dans la colonne ``categorie`` du registre."""
+COMPOSANTS_HORS_FABRIQUES = ("materiau", "air", "ambiance", "aucun")
+"""Valeurs de ``composant`` admises en plus des types de ``FABRIQUES``."""
+
 NIVEAUX_PREUVE: frozenset[str] = frozenset(
     {
         "mesure",
@@ -128,6 +134,27 @@ class Parametre:
     conditions: str
     niveau_preuve: str
     notes: str
+    categorie: str = ""
+    """Nature de la ligne (phase 13) : ``equipement`` (caractéristique
+    d'une machine, entrée des modèles), ``resultat_publie`` (valeur de
+    comparaison), ``cas_d_etude`` (réglage d'un cas ou d'un essai),
+    ``comparaison`` (batterie, diesel, coûts), ``propriete_physique``
+    (matériau, air, coefficient de corrélation), ``hypothese``."""
+    installation: str = ""
+    """Installation décrite (``dormoy``, ``tola``, ``shi``…), pas
+    l'article (qui reste dans ``source_id``)."""
+    composant: str = ""
+    """Type de composant (``caes.composants.FABRIQUES``) ou ``materiau``,
+    ``air``, ``ambiance``, ``aucun``."""
+    equipement: str = ""
+    """Machine décrite, en clair ; vide si ce n'est pas une machine."""
+    utilise_par: str = ""
+    """Calculé à la génération : scénarios et fichiers de code qui
+    citent l'identifiant ; vide = paramètre orphelin."""
+
+    @property
+    def orphelin(self) -> bool:
+        return not self.utilise_par.strip()
 
     @property
     def unite_si(self) -> str:
@@ -246,6 +273,11 @@ class Registre:
                     conditions=ligne["conditions"],
                     niveau_preuve=ligne["niveau_preuve"].strip(),
                     notes=ligne["notes"],
+                    categorie=(ligne.get("categorie") or "").strip(),
+                    installation=(ligne.get("installation") or "").strip(),
+                    composant=(ligne.get("composant") or "").strip(),
+                    equipement=(ligne.get("equipement") or "").strip(),
+                    utilise_par=(ligne.get("utilise_par") or "").strip(),
                 )
                 if par.id in parametres:
                     raise ErreurRegistre(f"paramètre en double : {par.id}")
@@ -274,6 +306,9 @@ class Registre:
                 raise ErreurRegistre(f"{par.id} : plage incomplète")
             if par.unite != "texte" and isinstance(par.valeur, str):
                 raise ErreurRegistre(f"{par.id} : valeur non numérique")
+            if par.categorie and par.categorie not in CATEGORIES:
+                raise ErreurRegistre(
+                    f"{par.id} : catégorie inconnue « {par.categorie} »")
 
     def __getitem__(self, id_: str) -> Parametre:
         try:
@@ -296,6 +331,15 @@ class Registre:
     def source(self, id_: str) -> Reference:
         """La référence d'où vient le paramètre ``id_``."""
         return self.references[self[id_].source_id]
+
+    def par_categorie(self, categorie: str) -> list[Parametre]:
+        """Paramètres d'une catégorie (phase 13)."""
+        return [p for p in self.parametres.values()
+                if p.categorie == categorie]
+
+    def orphelins(self) -> list[Parametre]:
+        """Paramètres cités par aucun scénario ni aucun fichier de code."""
+        return [p for p in self.parametres.values() if p.orphelin]
 
     def par_niveau(self, niveau: str) -> list[Parametre]:
         """Tous les paramètres d'un niveau de preuve donné."""

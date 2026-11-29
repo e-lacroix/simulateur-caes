@@ -21,7 +21,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from caes.composants.base import Composant, Contexte, ErreurComposant
+from caes.composants.base import (
+    Composant,
+    Contexte,
+    ErreurComposant,
+    SpecParametre,
+)
 
 if TYPE_CHECKING:
     from caes.composants.reservoir_air import ReservoirAir
@@ -31,6 +36,12 @@ if TYPE_CHECKING:
 class Attente(Composant):
     TYPE = "attente"
     MODELES = ("pertes_statiques", "sans_pertes")
+    REGLAGES_IDEAUX = ("sans_pertes",)
+    SPECS = (
+        SpecParametre("duree", "durée de l'attente", "s"),
+        SpecParametre("dt", "pas de temps des pertes statiques (défaut "
+                      "10 min)", "s", False, ("pertes_statiques",)),
+    )
 
     def __init__(self, nom: str, parametres: dict[str, Any],
                  provenance: dict[str, str] | None = None) -> None:

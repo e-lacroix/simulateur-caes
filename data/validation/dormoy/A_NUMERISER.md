@@ -1,6 +1,6 @@
 # Figures de Dormoy (2024) à numériser
 
-*Phase 0. Les auteurs ne partagent pas leurs données brutes : les courbes de l'article sont la seule façon de comparer notre simulateur à leurs mesures, point par point. La numérisation est faite par l'élève avec WebPlotDigitizer (voir la fin de ce fichier). Déposer chaque CSV dans `data/validation/dormoy/`.*
+*Phase 0. Les auteurs ne partagent pas leurs données brutes : les courbes de l'article sont la seule façon de comparer notre simulateur à leurs mesures, point par point. Pour numériser une figure : WebPlotDigitizer, mode d'emploi à la fin de ce fichier. Déposer chaque CSV dans `data/validation/dormoy/`.*
 
 ## Priorités
 

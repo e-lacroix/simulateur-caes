@@ -1,6 +1,6 @@
 # Phase 0 : qu'est-ce qu'un registre scientifique, et pourquoi s'en donner la peine ?
 
-*Explication pour un élève de 16 ans. Phase 0 du simulateur, 2 novembre 2026.*
+*Explication en langage simple (niveau secondaire 5). Phase 0 du simulateur, 2 novembre 2026.*
 
 ## Le problème
 

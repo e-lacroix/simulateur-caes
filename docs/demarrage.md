@@ -83,6 +83,8 @@ Comparer la page régénérée à celle du dépôt : les chiffres doivent être 
 | Ajouter un modèle ou un composant | `docs/ajouter-un-composant.md` |
 | Ajouter une étude ou un jeu de données de validation | `docs/ajouter-une-etude.md` |
 | Référence de l'API Python | `docs/api.md` (`from caes.assembleur import charger_installation`) |
+| Quelles machines sont décrites, quel chiffre est une entrée ou une valeur de comparaison, qui s'en sert | `docs/registre.md` (catalogue généré du registre) |
+| Quels modèles existent pour chaque composant, ce qu'ils demandent, lesquels sont validés | `docs/suivi-modeles.md` (généré) |
 | Tout régénérer, vérifier les chiffres cités, lancer les tests | `python generer_tout.py --liste` |
 | Les limites des études publiées et ce que le simulateur en couvre | `docs/limites-couvertes.md` |
 

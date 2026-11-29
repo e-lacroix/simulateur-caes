@@ -1,0 +1,52 @@
+jeu,grandeur,nature,ecart_pct,verdict
+Dormoy 2024,énergie électrique 1 → 190 bar,mesure,-2.47,reproduit
+Dormoy 2024,durée 1 → 190 bar,mesure,-1.14,reproduit
+Dormoy 2024,puissance moyenne,mesure,0.17,reproduit
+Dormoy 2024,"durée 190 → 50 bar (2,56 m³, 0,148 kg/s)",mesure,-1.93,reproduit
+Dormoy 2024,durée 190 → 50 bar,mesure,-1.93,reproduit
+Dormoy 2024,durée 55 → 190 bar,simulation publiée,0.86,reproduit
+Dormoy 2024,chaleur rejetée 55 → 190 bar,simulation publiée,1.26,reproduit
+Dormoy 2024,chaleur rejetée au-dessus de 130 °C,simulation publiée,-8.08,écart expliqué
+Dormoy 2024,température de sortie,fabricant,2.35,reproduit
+Dormoy 2024,puissance électrique,fabricant,1.1,reproduit
+Dormoy 2024,température de sortie,fabricant,-0.27,reproduit
+Dormoy 2024,puissance électrique,fabricant,0.04,reproduit
+Dormoy 2024,température de sortie,fabricant,-9.11,reproduit
+Dormoy 2024,puissance électrique,fabricant,1.02,reproduit
+Dormoy 2024,"chaleur de réchauffage (tableau 5 : 46,2 kWh)",simulation publiée,-3.52,reproduit
+Dormoy 2024,durée 190 → 55 bar,simulation publiée,-6.08,écart expliqué
+Dormoy 2024,énergie produite (16 % de 290 kWh),simulation publiée,-15.87,écart expliqué
+Dormoy 2024,rendement aller-retour sans compter la chaleur,simulation publiée,-11.71,écart expliqué
+Dormoy 2024,énergie produite (cas de base),simulation publiée,-15.27,non expliqué
+Dormoy 2024,rendement aller-retour (fig. 16),simulation publiée,-2.25,reproduit
+Tola 2022,chaleur rendue par cycle stable (tableau 8),simulation publiée,-1.57,reproduit
+Tola 2022,chaleur rendue par cycle stable (tableau 8),simulation publiée,-0.25,reproduit
+Tola 2022,chaleur rendue par cycle stable (tableau 8),simulation publiée,1.88,reproduit
+Tola 2022,puissance mécanique moyenne (tableau 7),simulation publiée,-2.37,reproduit
+Tola 2022,puissance mécanique moyenne (tableau 7),simulation publiée,-2.64,reproduit
+Tola 2022,puissance mécanique moyenne (tableau 7),simulation publiée,-2.13,reproduit
+Tola 2022,énergie mécanique sur la charge (tableau 7),simulation publiée,16.31,écart expliqué
+Tola 2022,énergie mécanique totale (tableau 7),simulation publiée,0.94,reproduit
+Tola 2022,pression en fin de charge de 6 h,simulation publiée,-2.18,reproduit
+Tola 2022,énergie mécanique produite sur 3 h (tableau 9),simulation publiée,15.84,écart expliqué
+Tola 2022,"puissance mécanique maximale (début de décharge, tableau 9)",simulation publiée,15.85,écart expliqué
+Tola 2022,énergie mécanique produite sur 3 h (tableau 9),simulation publiée,8.18,écart expliqué
+Tola 2022,"puissance mécanique maximale (début de décharge, tableau 9)",simulation publiée,5.96,écart expliqué
+Tola 2022,énergie mécanique produite sur 3 h (tableau 9),simulation publiée,6.45,écart expliqué
+Tola 2022,"puissance mécanique maximale (début de décharge, tableau 9)",simulation publiée,5.16,écart expliqué
+Tola 2022,"rendement aller-retour (tableau 10, 0,97 des deux côtés)",simulation publiée,5.46,écart expliqué
+Shi 2024,rendement aller-retour,simulation publiée,-3.9,reproduit
+Shi 2024,énergie consommée par cycle,simulation publiée,-5.43,écart expliqué
+Shi 2024,durée de charge 4 → 10 MPa,simulation publiée,-6.67,écart expliqué
+Shi 2024,énergie produite par cycle,simulation publiée,-9.11,écart expliqué
+Shi 2024,durée de décharge 10 → 4 MPa,simulation publiée,-6.11,écart expliqué
+Shi 2024,masse d'air stockée par cycle,simulation publiée,-6.67,écart expliqué
+Shi 2024,puissance électrique à 7 MPa,simulation publiée,-0.03,reproduit
+Shi 2024,puissance électrique à 7 MPa,simulation publiée,0.02,reproduit
+Shi 2024,puissance électrique à 7 MPa,simulation publiée,-0.0,reproduit
+Shi 2024,puissance électrique à 7 MPa,simulation publiée,-7.28,écart expliqué
+Shi 2024,puissance électrique à 7 MPa,simulation publiée,-0.04,reproduit
+Shi 2024,puissance électrique à 7 MPa,simulation publiée,-0.56,reproduit
+Shi 2024,puissance électrique à 7 MPa,simulation publiée,-3.11,reproduit
+Shi 2024,durée de fonctionnement par charge,simulation publiée,6.06,écart expliqué
+Shi 2024,"chaleur stockée par charge (4193,7 t de 30 à 190 °C)",calcul personnel,-7.1,écart expliqué

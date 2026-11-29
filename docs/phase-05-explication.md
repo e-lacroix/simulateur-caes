@@ -1,6 +1,6 @@
 # Phase 5 : brancher les cuves de gravier sur le banc de Dormoy
 
-*Explication pour un élève de 16 ans. Phase 5 du simulateur, novembre 2026. Les formules citées (F30, F31) sont détaillées dans `formules.md`.*
+*Explication en langage simple (niveau secondaire 5). Phase 5 du simulateur, novembre 2026. Les formules citées (F30, F31) sont détaillées dans `formules.md`.*
 
 ## La question
 

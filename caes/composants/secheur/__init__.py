@@ -1,18 +1,21 @@
 """Composants « sécheur » et « perte de débit ».
 
-* :class:`Secheur` : modèle ``perte_debit`` (phase 1, formules.md#F10) :
-  le sécheur par adsorption rejette une fraction du débit pour se
-  régénérer ; pression et température ne changent pas. Avec
-  ``debit_sortie_impose``, le débit sortant est forcé (par exemple la
-  valeur mesurée de 0,032 kg/s chez Dormoy). Modèle ``aucun`` (phase 7) :
-  pas de sécheur, l'air passe tel quel (grandes installations de Tola et
-  de Shi, qui n'en ont pas). Le bilan d'eau et le point de rosée
-  arriveront avec le modèle ``bilan_eau`` (phase 9).
-* :class:`PerteDebit`, modèle ``fraction`` : une fraction du débit est
-  perdue sans changement d'état. Sert à représenter le rendement
+* ``perte_debit`` (phase 1, formules.md#F10) : le sécheur par adsorption
+  rejette une fraction du débit pour se régénérer ; pression et
+  température ne changent pas. Avec ``debit_sortie_impose``, le débit
+  sortant est forcé (valeur mesurée de 0,032 kg/s chez Dormoy) ; avec
+  ``point_de_rosee_sortie`` (phase 9, #F43), la vapeur est ramenée au
+  point de rosée sous pression et l'eau liquide est drainée.
+* ``aucun`` (phase 7) : pas de sécheur, l'air passe tel quel (grandes
+  installations de Tola et de Shi, qui n'en ont pas).
+* ``separateur`` (phase 9, #F43) : retient une fraction de l'eau liquide
+  entraînée (gouttes après un refroidisseur), sans perte d'air ni
+  changement d'état ; la vapeur n'est pas touchée.
+* ``fraction`` (classe :class:`PerteDebit`, #F13) : une fraction du débit
+  est perdue sans changement d'état ; représente le rendement
   volumétrique du compresseur selon la convention de Dormoy (tableau 6 :
-  le travail s'applique au débit aspiré, 17 % n'est pas refoulé), ou
-  une fuite.
+  le travail s'applique au débit aspiré, 17 % n'est pas refoulé), ou une
+  fuite.
 """
 
 from __future__ import annotations
@@ -25,6 +28,7 @@ from caes.composants.base import (
     ErreurComposant,
     EtatAir,
     Flux,
+    SpecParametre,
 )
 from caes.composants.humidite import w_saturation
 from caes.secheur import Secheur as ModelePerteDebit
@@ -33,6 +37,20 @@ from caes.secheur import Secheur as ModelePerteDebit
 class Secheur(Composant):
     TYPE = "secheur"
     MODELES = ("perte_debit", "aucun", "separateur")
+    REGLAGES_IDEAUX = ("aucun",)
+    SPECS = (
+        SpecParametre("efficacite", "fraction du débit conservée (F10)",
+                      "-", modeles=("perte_debit",)),
+        SpecParametre("debit_sortie_impose", "débit sortant imposé (à "
+                      "la place de l'efficacité)", "kg/s", False,
+                      ("perte_debit",)),
+        SpecParametre("point_de_rosee_sortie", "point de rosée sous "
+                      "pression à la sortie (F43)", "K", False,
+                      ("perte_debit",)),
+        SpecParametre("efficacite_separation", "fraction de l'eau "
+                      "liquide retenue (F43)", "-",
+                      modeles=("separateur",)),
+    )
 
     def __init__(self, nom: str, parametres: dict[str, Any],
                  provenance: dict[str, str] | None = None) -> None:
@@ -92,6 +110,10 @@ class Secheur(Composant):
 class PerteDebit(Composant):
     TYPE = "perte_debit"
     MODELES = ("fraction",)
+    SPECS = (
+        SpecParametre("fraction_conservee", "fraction du débit conservée "
+                      "(F13)", "-"),
+    )
 
     def __init__(self, nom: str, parametres: dict[str, Any],
                  provenance: dict[str, str] | None = None) -> None:

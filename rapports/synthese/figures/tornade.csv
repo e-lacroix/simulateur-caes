@@ -1,0 +1,11 @@
+parametre,rte_borne_basse_pct,rte_borne_haute_pct,balancement_pct,balancement_relatif_pct
+Rendement mécanique du compresseur (facteur),16.0,18.4,2.41,14.0
+Température ambiante,18.7,16.8,1.9300000000000002,11.2
+Pression maximale du réservoir,18.2,16.6,1.6099999999999999,9.3
+Volume des trois cuves (facteur),16.7,17.299999999999997,0.6459999999999999,3.8
+Efficacité des refroidisseurs (facteur),16.8,17.4,0.633,3.7
+Rendement électrique du compresseur,17.1,17.299999999999997,0.182,1.1
+Durée d'attente entre charge et décharge,17.1,17.2,0.0791,0.5
+Épaisseur de laine minérale,17.299999999999997,17.2,0.038900000000000004,0.2
+Diamètre des particules de gravier,17.2,17.2,0.012899999999999998,0.1
+Humidité relative ambiante,17.2,17.2,0.0,0.0

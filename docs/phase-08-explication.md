@@ -1,6 +1,6 @@
 # Phase 8 : vérifier, croiser, valider
 
-*Explication pour un élève de 16 ans. Phase 8 du simulateur, novembre 2026. Le tableau complet est dans `rapports/validation/tableau_de_bord.md` ; il se régénère avec `python validation/tableau_de_bord.py`.*
+*Explication en langage simple (niveau secondaire 5). Phase 8 du simulateur, novembre 2026. Le tableau complet est dans `rapports/validation/tableau_de_bord.md` ; il se régénère avec `python validation/tableau_de_bord.py`.*
 
 ## La question
 

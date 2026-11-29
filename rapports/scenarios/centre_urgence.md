@@ -6,11 +6,11 @@
 
 ## 1. Un module
 
-| Module | Électricité pour le charger (kWh) | Électricité livrée (kWh) | Durée de décharge (min) | Puissance nominale (kW) | Rendement | Air rejeté min (°C) | Masse réservoirs + gravier (t) |
-|---|---|---|---|---|---|---|---|
-| base | 246.3 | 39.32 | 37.8 | 62.4 | 16.0 % | 15 | 3.70 |
-| 250 bar | 352.2 | 54.37 | 52.3 | 62.4 | 15.4 % | 8 | 4.11 |
-| hiver | 252.6 | 43.77 | 43.8 | 62.4 | 17.3 % | -28 | 3.70 |
+| Module  | Électricité pour le charger (kWh) | Électricité livrée (kWh) | Durée de décharge (min) | Puissance nominale (kW) | Rendement | Air rejeté min (°C) | Masse réservoirs + gravier (t) |
+| ------- | --------------------------------- | ------------------------ | ----------------------- | ----------------------- | --------- | ------------------- | ------------------------------ |
+| base    | 246.3                             | 39.32                    | 37.8                    | 62.4                    | 16.0 %    | 15                  | 3.70                           |
+| 250 bar | 352.2                             | 54.37                    | 52.3                    | 62.4                    | 15.4 %    | 8                   | 4.11                           |
+| hiver   | 252.6                             | 43.77                    | 43.8                    | 62.4                    | 17.3 %    | -28                 | 3.70                           |
 
 La puissance d'un module n'est pas constante : elle suit la pression du réservoir et la température des cuves (figure). La masse compte les 20 bouteilles (F44, à la pression de conception) et le gravier ; compresseur, turbine et échangeurs ne sont pas comptés (non publiés).
 
@@ -29,11 +29,11 @@ Borne énergétique : 7200 kWh / 39.3 kWh par module = 183.1 modules ; la répar
 
 ## 3. Comparaison avec les solutions existantes
 
-| Solution | Unités | Énergie disponible (MWh) | Masse (t) | Volume ou emprise (m³) | Consommable | Coût d'après les sources (M$ US) | Source |
-|---|---|---|---|---|---|---|---|
-| Modules d'air comprimé (D isolée, 190 bar) | 192 modules | 7.5 | 710 | 1125 (bouteilles seules) | 47 MWh d'électricité pour charger | 1.4 à 1.8 (réservoirs seuls, 200–250 $/kWh) | Dormoy tableau 1 (Bazdar 2022) |
-| Batteries lithium-ion en conteneur (Megapack 4 h, 2020) | 3 | 9.2 | 76 | 90 | 8.0 MWh d'électricité pour charger | 1.8 à 2.9 (projection 2030, 245–403 $/kWh) | Tesla 2020, NREL 2023 |
-| Génératrices diesel Cat D100 GC (100 kW) + carburant | 2 + 2.23 t de diesel | illimitée tant qu'il y a du carburant | 4.2 | 2.6 m³ de carburant | 2627 L de diesel sur 72 h | non chiffré | Caterpillar 2020 |
+| Solution                                                | Unités               | Énergie disponible (MWh)              | Masse (t) | Volume ou emprise (m³)   | Consommable                        | Coût d'après les sources (M$ US)            | Source                         |
+| ------------------------------------------------------- | -------------------- | ------------------------------------- | --------- | ------------------------ | ---------------------------------- | ------------------------------------------- | ------------------------------ |
+| Modules d'air comprimé (D isolée, 190 bar)              | 192 modules          | 7.5                                   | 710       | 1125 (bouteilles seules) | 47 MWh d'électricité pour charger  | 1.4 à 1.8 (réservoirs seuls, 200–250 $/kWh) | Dormoy tableau 1 (Bazdar 2022) |
+| Batteries lithium-ion en conteneur (Megapack 4 h, 2020) | 3                    | 9.2                                   | 76        | 90                       | 8.0 MWh d'électricité pour charger | 1.8 à 2.9 (projection 2030, 245–403 $/kWh)  | Tesla 2020, NREL 2023          |
+| Génératrices diesel Cat D100 GC (100 kW) + carburant    | 2 + 2.23 t de diesel | illimitée tant qu'il y a du carburant | 4.2       | 2.6 m³ de carburant      | 2627 L de diesel sur 72 h          | non chiffré                                 | Caterpillar 2020               |
 
 Une génératrice fait 100 kW : la pointe de 120 kW en demande 2, qui se partagent la charge ; sous 50 % de charge la consommation est prise à sa valeur de 50 % (prudent). Carburant : 2627 L en 72 h, soit 0.36 L/kWh.
 

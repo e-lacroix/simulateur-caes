@@ -1,0 +1,6 @@
+grandeur,mesure,simule,unite,ecart_pct
+énergie électrique 1 → 190 bar,396.0,386.202,kWh,-2.47
+durée 1 → 190 bar,10.0,9.88611,h,-1.14
+puissance moyenne,39.0,39.0651,kW,0.17
+"durée 190 → 50 bar (2,56 m³, 0,148 kg/s)",38.0,37.2667,min,-1.93
+durée 190 → 50 bar,38.0,37.2667,min,-1.93

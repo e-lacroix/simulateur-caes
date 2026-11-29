@@ -95,3 +95,36 @@ def test_fichiers_de_publication() -> None:
     for nom in ("demarrage.md", "ajouter-un-composant.md",
                 "ajouter-une-etude.md", "limites-couvertes.md", "api.md"):
         assert (RACINE / "docs" / nom).exists(), nom
+
+
+def test_documentation_ne_designe_pas_l_eleve() -> None:
+    """Les pages annoncent leur niveau de langue (« en langage simple,
+    niveau secondaire 5 ») sans désigner leur lecteur comme « l'élève »
+    (c'est l'auteur du projet). Exceptions : CLAUDE.md (consigne de
+    niveau de langue pour l'assistant) et JOURNAL.md (historique)."""
+    import re
+
+    motif = re.compile(r"\b[ÉéEe]l[èe]ves?\b")   # pas « relève »
+    cibles = [RACINE / "README.md"]
+    for dossier, motifs in (("docs", ("*.md", "*.py")),
+                            ("data/validation", ("*.md", "*.csv")),
+                            ("rapports", ("*.py",)),
+                            ("validation", ("*.py",)),
+                            ("scenarios", ("*.py", "*.md", "*.yaml")),
+                            ("caes", ("*.py",))):
+        for m in motifs:
+            cibles += sorted((RACINE / dossier).rglob(m))
+    fautes = []
+    for f in cibles:
+        if "__pycache__" in f.parts:
+            continue
+        for i, ligne in enumerate(f.read_text(encoding="utf-8",
+                                              errors="replace")
+                                  .splitlines(), 1):
+            if motif.search(ligne):
+                fautes.append(f"{f.relative_to(RACINE)}:{i}")
+    assert not fautes, fautes
+    # le niveau reste annoncé sur chaque page d'explication
+    for n in range(14):
+        page = RACINE / "docs" / f"phase-{n:02d}-explication.md"
+        assert "langage simple" in page.read_text(encoding="utf-8"), page

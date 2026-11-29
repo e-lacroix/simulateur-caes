@@ -1,6 +1,6 @@
 # Phase 11 : transformer une question en configuration, et lire la réponse sans se tromper
 
-*Explication pour un élève de 16 ans. Phase 11 du simulateur, novembre 2026. Les quatre scénarios sont dans `scenarios/exemples/` ; leurs pages de résultats dans `rapports/scenarios/` se régénèrent chacune par une commande.*
+*Explication en langage simple (niveau secondaire 5). Phase 11 du simulateur, novembre 2026. Les quatre scénarios sont dans `scenarios/exemples/` ; leurs pages de résultats dans `rapports/scenarios/` se régénèrent chacune par une commande.*
 
 ## La question
 

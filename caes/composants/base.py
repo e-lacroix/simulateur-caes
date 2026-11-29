@@ -137,6 +137,30 @@ class Avertissement:
         return f"[{self.composant}] {self.message}{n}"
 
 
+@dataclass(frozen=True)
+class SpecParametre:
+    """Description déclarative d'un paramètre de composant (phase 13) :
+    sert au suivi des modèles (`docs/suivi-modeles.md`) et à la
+    vérification des scénarios (clé inconnue → avertissement).
+
+    ``modeles`` vide : le paramètre vaut pour tous les modèles du type ;
+    ``bloc`` : nom de la liste ou du dictionnaire qui le contient
+    (``etages`` pour un paramètre par étage, ``isolation``, ``cheayb``).
+    """
+
+    nom: str
+    description: str
+    unite: str = "-"
+    """Unité SI attendue après résolution (``-`` sans dimension,
+    ``texte``, ``bloc``)."""
+    obligatoire: bool = True
+    modeles: tuple[str, ...] = ()
+    bloc: str = ""
+
+    def concerne(self, modele: str) -> bool:
+        return not self.modeles or modele in self.modeles
+
+
 class Composant(ABC):
     """Classe de base : nom, modèle, paramètres, provenance, avis.
 
@@ -149,6 +173,11 @@ class Composant(ABC):
     TYPE: ClassVar[str] = ""
     MODELES: ClassVar[tuple[str, ...]] = ()
     A_UN_ETAT: ClassVar[bool] = False
+    SPECS: ClassVar[tuple[SpecParametre, ...]] = ()
+    """Paramètres acceptés, par modèle (voir :class:`SpecParametre`)."""
+    REGLAGES_IDEAUX: ClassVar[tuple[str, ...]] = ()
+    """Modèles qui désactivent une fonction ou décrivent un cas idéal
+    (pas un équipement) : ``aucun``, ``sans_pertes``, ``source_externe``…"""
 
     def __init__(
         self,
@@ -186,6 +215,42 @@ class Composant(ABC):
     def nombre(self, cle: str, defaut: Any = _ABSENT) -> float:
         val = self.param(cle, defaut)
         return val if val is None else float(val)
+
+    # --- description déclarative des paramètres -----------------------
+    @classmethod
+    def specs_du_modele(cls, modele: str) -> list[SpecParametre]:
+        """Paramètres qui concernent ``modele`` (hors ``type`` et
+        ``modele``)."""
+        return [s for s in cls.SPECS if s.concerne(modele)]
+
+    def avis_parametres(self) -> list[str]:
+        """Clés du scénario que le modèle ne lit pas (faute de frappe,
+        paramètre d'un autre modèle) : avertissements statiques."""
+        connues = {"type", "modele"}
+        blocs: dict[str, set[str]] = {}
+        for s in self.specs_du_modele(self.modele):
+            if s.bloc:
+                blocs.setdefault(s.bloc, set()).add(s.nom)
+                connues.add(s.bloc)
+            else:
+                connues.add(s.nom)
+        avis = []
+        for cle, val in self.parametres.items():
+            if cle not in connues:
+                avis.append(f"paramètre « {cle} » inconnu pour le modèle "
+                            f"« {self.modele} » (ignoré)")
+                continue
+            if cle in blocs:
+                elements = val if isinstance(val, list) else [val]
+                for el in elements:
+                    if not isinstance(el, dict):
+                        continue
+                    for sous in el:
+                        if sous not in blocs[cle]:
+                            avis.append(
+                                f"paramètre « {cle}.{sous} » inconnu pour "
+                                f"le modèle « {self.modele} » (ignoré)")
+        return avis
 
     # --- avertissements ------------------------------------------------
     def avertir(self, message: str) -> None:

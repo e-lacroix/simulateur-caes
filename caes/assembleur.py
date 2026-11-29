@@ -235,6 +235,8 @@ class Installation:
                 for m in self.ambiance.verifier_validite()]
         for c in self.composants.values():
             avis.extend(Avertissement(c.nom, m)
+                        for m in c.avis_parametres())
+            avis.extend(Avertissement(c.nom, m)
                         for m in c.verifier_validite())
         self.avis_statiques = list(self.avis_assemblage) + avis
         return self.avis_statiques

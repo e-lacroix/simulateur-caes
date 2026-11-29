@@ -1,6 +1,6 @@
 # Phase 12 : pourquoi « refaire » fait partie de la science
 
-*Explication pour un élève de 16 ans. Phase 12 du simulateur, novembre 2026. Les guides sont `docs/demarrage.md`, `docs/ajouter-un-composant.md`, `docs/ajouter-une-etude.md`, `docs/limites-couvertes.md` et `docs/api.md` ; la commande qui régénère tout est `python generer_tout.py`.*
+*Explication en langage simple (niveau secondaire 5). Phase 12 du simulateur, novembre 2026. Les guides sont `docs/demarrage.md`, `docs/ajouter-un-composant.md`, `docs/ajouter-une-etude.md`, `docs/limites-couvertes.md` et `docs/api.md` ; la commande qui régénère tout est `python generer_tout.py`.*
 
 ## La question
 
